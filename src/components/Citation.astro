@@ -1,0 +1,19 @@
+---
+interface Props {
+  index: number;
+  refId?: string;
+}
+
+const { index, refId = `ref-${index}` } = Astro.props;
+---
+
+<sup class="citation" id={`cite-${index}`}>
+  <a href={`#${refId}`} aria-label={`Reference ${index}`}>[{index}]</a>
+</sup>
+
+<style>
+  .citation {
+    font-size: 0.75em;
+    line-height: 0;
+  }
+</style>

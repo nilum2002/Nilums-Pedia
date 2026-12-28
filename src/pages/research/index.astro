@@ -1,0 +1,27 @@
+---
+import PixelResearchEntry from '../../components/PixelResearchEntry.astro';
+import LidarResearchEntry from '../../components/LidarResearchEntry.astro';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { PROFILE } from '../../data/profile';
+
+// Use the last dated month (YYYY-MM), or the start month for ongoing work.
+const research = [
+  { month: '2025-12', Entry: PixelResearchEntry },
+  { month: '2026-09', Entry: LidarResearchEntry },
+].sort((a, b) => b.month.localeCompare(a.month));
+
+const toc = [
+  { id: 'experience', label: 'Research experience' },
+];
+---
+
+<ArticleLayout
+  title="Research"
+  description={`Research experience of ${PROFILE.fullName}.`}
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Research' }]}
+  toc={toc}
+>
+  <SectionHeading id="experience">Research experience</SectionHeading>
+  {research.map(({ Entry }) => <Entry />)}
+</ArticleLayout>

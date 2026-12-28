@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { PROFILE } from '../../data/profile';
+
+const publishedPublications = await getCollection('publications', ({ data }) => !data.draft);
+
+const toc = [{ id: 'verified-publications', label: 'Verified publications' }];
+---
+
+<ArticleLayout
+  title="Publications"
+  description={`Verified publications by ${PROFILE.fullName}.`}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Research', href: '/research/' },
+    { label: 'Publications' },
+  ]}
+  toc={toc}
+>
+  <SectionHeading id="verified-publications">Verified publications</SectionHeading>
+  {
+    publishedPublications.length > 0 ? (
+      <ol>
+        {publishedPublications.map((pub) => (
+          <li>
+            <strong>{pub.data.title}</strong>. {pub.data.authors.join(', ')}.{' '}
+            <em>{pub.data.venue}</em>, {pub.data.year}. [{pub.data.publicationStatus}]
+            {pub.data.doiOrUrl && (
+              <>
+                {' '}
+                <a href={pub.data.doiOrUrl} rel="noopener noreferrer" target="_blank">
+                  Link
+                </a>
+              </>
+            )}
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <div class="wiki-notice">
+        <strong>No verified publications listed yet.</strong> Only peer-reviewed papers,
+        accepted workshop/conference entries, or confirmed preprints will appear on this
+        page.
+      </div>
+    )
+  }
+</ArticleLayout>

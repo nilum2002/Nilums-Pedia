@@ -1,0 +1,182 @@
+---
+import { PROFILE } from '../data/profile';
+
+interface Props {
+  portraitSrc?: string;
+  portraitAlt?: string;
+}
+
+const { portraitSrc, portraitAlt = `Portrait of ${PROFILE.fullName}` } = Astro.props;
+const activeLinks = PROFILE.externalLinks.filter((link) => Boolean(link.url));
+---
+
+<aside class="infobox" aria-label="Profile summary">
+  <div class="infobox__header">{PROFILE.fullName}</div>
+
+  {
+    portraitSrc ? (
+      <figure class="infobox__media">
+        <img src={portraitSrc} alt={portraitAlt} width="240" height="240" loading="eager" />
+      </figure>
+    ) : (
+      <div class="infobox__placeholder" aria-label="Portrait not yet added">
+        <span>Portrait pending</span>
+      </div>
+    )
+  }
+
+  <dl class="infobox__rows">
+    <div class="infobox__row">
+      <dt>Education</dt>
+      <dd>
+        <a href={PROFILE.institutionUrl} rel="noopener noreferrer" target="_blank">
+          {PROFILE.institution}
+        </a>
+      </dd>
+    </div>
+    <div class="infobox__row">
+      <dt>Field</dt>
+      <dd>{PROFILE.department}</dd>
+    </div>
+    <div class="infobox__row">
+      <dt>Status</dt>
+      <dd>{PROFILE.degree}</dd>
+    </div>
+    <div class="infobox__row">
+      <dt>Interests</dt>
+      <dd>{PROFILE.primaryInterest}</dd>
+    </div>
+    <div class="infobox__row">
+      <dt>Location</dt>
+      <dd>{PROFILE.location}</dd>
+    </div>
+    <div class="infobox__row">
+      <dt>Links</dt>
+      <dd>
+        {
+          activeLinks.length > 0 ? (
+            <span class="infobox__links">
+              {activeLinks.map((link, idx) => (
+                <>
+                  {idx > 0 && ' · '}
+                  <a href={link.url!} rel="noopener noreferrer" target="_blank">
+                    {link.label}
+                  </a>
+                </>
+              ))}
+            </span>
+          ) : (
+            <span class="infobox__muted">See Contact page</span>
+          )
+        }
+      </dd>
+    </div>
+  </dl>
+
+  <figure class="infobox__quote">
+    <blockquote>“If the path to what you want seems too easy, then you're on the wrong path.”</blockquote>
+    <figcaption>— Monkey D. Luffy</figcaption>
+  </figure>
+</aside>
+
+<style>
+  .infobox {
+    float: right;
+    clear: right;
+    width: var(--width-infobox);
+    margin: 0 0 var(--space-4) var(--space-6);
+    padding: var(--space-2);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  .infobox__header {
+    background-color: var(--color-surface-alt);
+    padding: var(--space-1) var(--space-2);
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.875rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .infobox__media {
+    margin: 0 0 var(--space-2);
+    text-align: center;
+  }
+
+  .infobox__media img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .infobox__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 8.5rem;
+    margin: 0 auto var(--space-2);
+    background-color: var(--color-surface-alt);
+    border: 1px dashed var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: 0.75rem;
+  }
+
+  .infobox__rows {
+    margin: 0;
+  }
+
+  .infobox__row {
+    display: grid;
+    grid-template-columns: 5.25rem 1fr;
+    gap: var(--space-2);
+    padding: var(--space-1) 0;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .infobox__row dt {
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .infobox__row dd {
+    margin: 0;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .infobox__muted {
+    color: var(--color-text-secondary);
+  }
+
+  .infobox__quote {
+    margin: var(--space-2) 0 0;
+    padding: var(--space-3) var(--space-2) var(--space-1);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .infobox__quote blockquote {
+    margin: 0;
+    font: italic 1rem/1.5 var(--font-serif);
+    text-wrap: pretty;
+  }
+
+  .infobox__quote figcaption {
+    margin-top: var(--space-2);
+    text-align: right;
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 768px) {
+    .infobox {
+      float: none;
+      width: 100%;
+      margin: 0 0 var(--space-4) 0;
+    }
+  }
+</style>

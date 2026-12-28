@@ -1,0 +1,107 @@
+---
+import { title as lidarTitle } from '../data/lidarResearch';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProfileInfobox from '../components/ProfileInfobox.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { PROFILE } from '../data/profile';
+
+const activeLinks = PROFILE.externalLinks.filter((link) => link.label !== 'Web' && Boolean(link.url));
+
+const toc = [
+  { id: 'introduction', label: 'Introduction' },
+  { id: 'education', label: 'Education, Background & Working Experience' },
+  { id: 'research-interests', label: 'Research interests' },
+  { id: 'research', label: 'Recent Research' },
+  { id: 'external-links', label: 'External links' },
+];
+
+const personJsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: PROFILE.fullName,
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: PROFILE.institution,
+    url: PROFILE.institutionUrl,
+  },
+  knowsAbout: PROFILE.researchInterests.flat(),
+};
+---
+
+<ArticleLayout
+  title={PROFILE.fullName}
+  description={`${PROFILE.fullName} is a ${PROFILE.department} undergraduate at the ${PROFILE.institution} with an interest in ${PROFILE.primaryInterest.toLowerCase()}.`}
+  toc={toc}
+  jsonLd={personJsonLd}
+>
+  <ProfileInfobox
+      slot="infobox"
+      portraitSrc="/public/images/profile.png"
+      portraitAlt="Portrait of Nilum Sachithya"
+    />
+  
+  <SectionHeading id="introduction">Introduction</SectionHeading>
+    <p>
+      <strong>{PROFILE.fullName}</strong> is an undergraduate student in{' '}
+      {PROFILE.department} at the{' '}
+      <a href={PROFILE.institutionUrl} rel="noopener noreferrer" target="_blank">
+        {PROFILE.institution}
+      </a>, with an academic and technical interest in{' '}
+      {PROFILE.primaryInterest.toLowerCase()}.
+    </p>
+    <p>
+      This site is the structured Web documentation of my education journey. All are welcome here.
+      Meanwhile This is a personal research encyclopedia to  academic background, robotics, embedded systems projects, and my personal interests.
+    </p>
+
+  <SectionHeading id="education">Education, Background &amp; Working Experience</SectionHeading>
+  <ul class="experience">
+    <li>
+      <strong>Undergraduate · <a href="/education/">{PROFILE.institution}</a></strong><br />
+      <span><time datetime="2023">2023</time> – Present</span><br />
+      Studying Computer Science and Engineering, specialising in Integrated Computer Engineering.
+    </li>
+    <li>
+      <strong>AI and Software Engineer Intern · <a href="https://www.thermotune.com/" target="_blank" rel="noopener noreferrer">Thermotune</a></strong><br />
+      <span><time datetime="2026-11">November 2026</time> – Present</span><br />
+      Working on AI and software engineering in Thermotune’s Research and Development team.
+    </li>
+  </ul>
+
+  <SectionHeading id="research-interests">Research interests</SectionHeading>
+  <ul>
+    {PROFILE.researchInterests.map((interest) => (
+      <li>{Array.isArray(interest) ? interest.join(' · ') : interest}</li>
+    ))}
+  </ul>
+
+  <SectionHeading id="research">Recent Research</SectionHeading>
+  <p><a href="/research/r-02/" target="_blank" rel="noopener">{lidarTitle}</a></p>
+
+  <SectionHeading id="external-links">External links</SectionHeading>
+  {
+    activeLinks.length > 0 ? (
+      <ul>
+        {activeLinks.map((link) => (
+          <li>
+            <a href={link.url!} rel="noopener noreferrer" target="_blank">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>
+        Verified external profiles (GitHub, LinkedIn, Google Scholar) have not yet been
+        linked. See <a href="/contact/">Contact</a> for configuration details.
+      </p>
+    )
+  }
+</ArticleLayout>
+
+<style>
+  .experience span {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+  }
+</style>

@@ -1,0 +1,184 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import SearchBox from '../components/SearchBox.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { PROFILE } from '../data/profile';
+
+// Pagefind only runs after a production build. In dev, search the current rendered pages.
+async function publishedPaths() {
+  const pages = Object.keys(import.meta.glob('./**/*.astro'))
+    .filter(path => !path.includes('[') && path !== './search.astro')
+    .map(path => path.slice(1).replace(/(index)?\.astro$/, '/').replace(/\/\/$/, '/'));
+  for (const name of ['articles', 'projects', 'moments'] as const) {
+    const entries = await getCollection(name, ({ data }) => !data.draft);
+    pages.push(...entries.map(entry => `/${name}/${entry.id}/`));
+  }
+  return pages;
+}
+
+const paths = import.meta.env.DEV ? await publishedPaths() : undefined;
+---
+
+<ArticleLayout
+  title="Search"
+  description={`Search articles, projects, and research notes on ${PROFILE.siteName}.`}
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Search' }]}
+  pagefindIgnore={true}
+>
+  <SectionHeading id="search-site">Search {PROFILE.siteName}</SectionHeading>
+  <div class="search-page__form">
+    <SearchBox inputId="search-page-input" placeholder="Search the portfolio" />
+  </div>
+
+  <p id="search-status" class="search-page__status" aria-live="polite">
+    Enter a keyword to search across published pages.
+  </p>
+
+  <ul id="search-results" data-paths={paths && JSON.stringify(paths)} class="search-page__results"></ul>
+</ArticleLayout>
+
+<style>
+  .search-page__form {
+    margin: var(--space-4) 0;
+  }
+
+  .search-page__status {
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+  }
+
+  .search-page__results {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-4) 0 0;
+  }
+
+  .search-page__results :global(li) {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .search-page__results :global(p) {
+    margin: var(--space-1) 0 0;
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+  }
+</style>
+
+<script>
+  interface PagefindResultData {
+    url: string;
+    meta?: { title?: string };
+    excerpt?: string;
+  }
+
+  async function loadPages(paths: string[]) {
+    return Promise.all(paths.map(async url => {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`Cannot load ${url}`);
+      // Template contents stay inert, including images, scripts and embedded videos.
+      const template = document.createElement('template');
+      template.innerHTML = await response.text();
+      const main = template.content.querySelector('[data-pagefind-body]');
+      main?.querySelectorAll('[data-pagefind-ignore], script, style, dialog').forEach(el => el.remove());
+      const title = main?.querySelector('h1')?.textContent ?? url;
+      const text = main?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+      return { url, title, text };
+    }));
+  }
+
+  let pages: ReturnType<typeof loadPages> | undefined;
+
+  async function search(query: string, paths?: string): Promise<PagefindResultData[]> {
+    if (import.meta.env.DEV && paths) {
+      pages ??= loadPages(JSON.parse(paths));
+      const words = query.toLowerCase().split(/\s+/);
+      return (await pages).flatMap(({ url, title, text }) => {
+        const content = text.toLowerCase();
+        if (!words.every(word => content.includes(word))) return [];
+        const start = Math.max(0, content.indexOf(words[0]) - 55);
+        const excerpt = document.createElement('span');
+        excerpt.textContent = (start ? '…' : '') + text.slice(start, start + 210) +
+          (text.length > start + 210 ? '…' : '');
+        const rank = words.filter(word => title.toLowerCase().includes(word)).length;
+        return [{ url, meta: { title }, excerpt: excerpt.innerHTML, rank }];
+      }).sort((a, b) => b.rank - a.rank);
+    }
+
+    const moduleUrl = '/pagefind/pagefind.js';
+    const pagefind = await import(/* @vite-ignore */ moduleUrl);
+    const { results } = await pagefind.search(query);
+    return Promise.all(results.map((result: { data: () => Promise<PagefindResultData> }) => result.data()));
+  }
+
+  function initSearchPage() {
+    const input = document.querySelector<HTMLInputElement>('#search-page-input');
+    const status = document.getElementById('search-status');
+    const resultsList = document.getElementById('search-results');
+    if (!input || !status || !resultsList) return;
+
+    input.value = new URLSearchParams(location.search).get('q')?.trim() ?? '';
+    let revision = 0;
+    async function runSearch(query: string) {
+      if (!status || !resultsList) return;
+      const request = ++revision;
+      resultsList.replaceChildren();
+      if (!query) {
+        status.textContent = 'Enter a keyword to search across published pages.';
+        return;
+      }
+
+      status.textContent = `Searching for “${query}”…`;
+      let items: PagefindResultData[];
+      try {
+        items = await search(query, resultsList.dataset.paths);
+      } catch {
+        if (request !== revision) return;
+        pages = undefined;
+        status.textContent = 'Search could not load. Please try again.';
+        return;
+      }
+      if (request !== revision) return;
+
+      if (items.length === 0) {
+        status.textContent = `No results found for "${query}".`;
+        return;
+      }
+
+      status.textContent = `${items.length} result${items.length === 1 ? '' : 's'} for "${query}":`;
+      for (const item of items) {
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = item.url;
+        link.textContent = item.meta?.title || item.url;
+        const strong = document.createElement('strong');
+        strong.appendChild(link);
+        li.appendChild(strong);
+
+        if (item.excerpt) {
+          const excerpt = document.createElement('p');
+          excerpt.innerHTML = item.excerpt;
+          li.appendChild(excerpt);
+        }
+        resultsList.appendChild(li);
+      }
+    }
+
+    void runSearch(input.value);
+
+    input.addEventListener('input', () => {
+      const q = input.value.trim();
+      const nextUrl = new URL(window.location.href);
+      if (q) {
+        nextUrl.searchParams.set('q', q);
+      } else {
+        nextUrl.searchParams.delete('q');
+      }
+      window.history.replaceState({}, '', nextUrl.toString());
+      void runSearch(q);
+    });
+  }
+
+  initSearchPage();
+</script>

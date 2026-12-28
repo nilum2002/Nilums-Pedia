@@ -1,0 +1,62 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  attribution?: string;
+  align?: 'center' | 'right';
+}
+
+const { src, alt, caption, attribution, align = 'center' } = Astro.props;
+---
+
+<figure class:list={['article-figure', `article-figure--${align}`]}>
+  <img src={src} alt={alt} loading="lazy" />
+  {
+    (caption || attribution) && (
+      <figcaption class="article-figure__caption">
+        {caption && <span>{caption}</span>}
+        {attribution && <span class="article-figure__attribution"> ({attribution})</span>}
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .article-figure {
+    margin: var(--space-4) 0;
+    padding: var(--space-2);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-sm);
+  }
+
+  .article-figure--right {
+    float: right;
+    clear: right;
+    max-width: 18rem;
+    margin: var(--space-1) 0 var(--space-4) var(--space-6);
+  }
+
+  .article-figure img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .article-figure__caption {
+    margin-top: var(--space-2);
+    font-size: var(--text-caption);
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+  }
+
+  @media (max-width: 768px) {
+    .article-figure--right {
+      float: none;
+      max-width: 100%;
+      margin: var(--space-4) 0;
+    }
+  }
+</style>

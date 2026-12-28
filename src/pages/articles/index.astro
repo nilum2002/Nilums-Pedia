@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { PROFILE } from '../../data/profile';
+
+const publishedArticles = (
+  await getCollection('articles', ({ data }) => !data.draft)
+).sort((a, b) => b.data.updatedDate.getTime() - a.data.updatedDate.getTime());
+
+const toc = [{ id: 'articles-index', label: 'Articles' }];
+---
+
+<ArticleLayout
+  title="Articles"
+  description={`Technical articles and robotics notes by ${PROFILE.fullName}.`}
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Articles' }]}
+  toc={toc}
+>
+  <SectionHeading id="articles-index">Articles</SectionHeading>
+  <p>
+    My thoughts and technical stuffs are included here. 
+  </p>
+
+  {
+    publishedArticles.length > 0 ? (
+      <ul class="index-list">
+        {publishedArticles.map((article) => (
+          <li>
+            <a href={`/articles/${article.id}/`}>
+              <strong>{article.data.title}</strong>
+            </a>{' '}
+            <span class="index-list__meta">
+              (Updated {article.data.updatedDate.toISOString().slice(0, 10)})
+            </span>
+            <p class="index-list__summary">{article.data.summary}</p>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="wiki-notice">
+        <strong>No published articles yet.</strong> Draft articles in{' '}
+        <code>src/content/articles/</code> will appear here once reviewed and marked{' '}
+        <code>draft: false</code>.
+      </div>
+    )
+  }
+</ArticleLayout>
+
+<style>
+  .index-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .index-list li {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .index-list__meta {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+  }
+
+  .index-list__summary {
+    margin: var(--space-1) 0 0;
+  }
+</style>

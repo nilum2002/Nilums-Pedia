@@ -1,0 +1,43 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { PROFILE } from '../data/profile';
+
+const toc = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'university', label: 'University of Moratuwa' },
+];
+---
+
+<ArticleLayout
+  title="Education"
+  description={`Academic background of ${PROFILE.fullName} at ${PROFILE.institution}.`}
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Education' }]}
+  toc={toc}
+>
+  <SectionHeading id="overview">Overview</SectionHeading>
+  <p>
+    {PROFILE.fullName} is an undergraduate student in the Department of{' '}
+    {PROFILE.department} at the {PROFILE.institution}.
+  </p>
+
+  <SectionHeading id="university">University of Moratuwa</SectionHeading>
+  <dl>
+    <dt><strong>Institution</strong></dt>
+    <dd>
+      <a href={PROFILE.institutionUrl} rel="noopener noreferrer" target="_blank">
+        {PROFILE.institution}
+      </a>{' '}
+      ({PROFILE.location})
+    </dd>
+    <dt><strong>Field of study</strong></dt>
+    <dd>{PROFILE.department}</dd>
+    <dt><strong>Status</strong></dt>
+    <dd>{PROFILE.degree}</dd>
+  </dl>
+
+  <div class="wiki-notice">
+    <strong>Note:</strong> Specific enrollment dates, GPA, and coursework lists are
+    omitted until verified against an official transcript or CV.
+  </div>
+</ArticleLayout>

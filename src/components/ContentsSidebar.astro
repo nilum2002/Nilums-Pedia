@@ -1,0 +1,208 @@
+---
+export interface TocItem {
+  id: string;
+  label: string;
+  level?: 2 | 3;
+}
+
+interface Props {
+  items: TocItem[];
+  variant?: 'desktop' | 'mobile';
+}
+
+const { items, variant = 'desktop' } = Astro.props;
+---
+
+{
+  items.length > 0 && variant === 'desktop' && (
+    <aside class="toc-sidebar" aria-label="Article contents">
+      <div class="toc-sidebar__sticky">
+        <p class="toc-sidebar__heading">Contents</p>
+        <nav>
+          <ul class="toc-list" data-toc-list>
+            {items.map((item) => (
+              <li class={item.level === 3 ? 'toc-list__item--sub' : undefined}>
+                <a href={`#${item.id}`} data-toc-link={item.id}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </aside>
+  )
+}
+
+{
+  items.length > 0 && variant === 'mobile' && (
+    <details class="toc-mobile" data-pagefind-ignore>
+      <summary class="toc-mobile__summary">
+        <span>Contents</span>
+        <span class="toc-mobile__chevron" aria-hidden="true">▾</span>
+      </summary>
+      <nav aria-label="Article contents">
+        <ul class="toc-list">
+          {items.map((item) => (
+            <li class={item.level === 3 ? 'toc-list__item--sub' : undefined}>
+              <a href={`#${item.id}`}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  )
+}
+
+<style>
+  .toc-sidebar {
+    width: var(--width-sidebar);
+    flex-shrink: 0;
+  }
+
+  .toc-sidebar__sticky {
+    position: sticky;
+    top: var(--space-6);
+    padding-right: var(--space-4);
+  }
+
+  .toc-sidebar__heading {
+    margin: 0 0 var(--space-2);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-text);
+    padding-bottom: var(--space-1);
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+  }
+
+  .toc-list li {
+    margin: 0;
+  }
+
+  .toc-list__item--sub a {
+    padding-left: var(--space-4);
+    font-size: 0.8125rem;
+  }
+
+  .toc-list a {
+    display: block;
+    padding: var(--space-1) var(--space-2);
+    border-left: 2px solid transparent;
+    line-height: 1.35;
+  }
+
+  .toc-list a[data-active='true'] {
+    color: var(--color-text);
+    font-weight: 600;
+    border-left-color: var(--color-text);
+    background-color: var(--color-surface);
+  }
+
+  /* Mobile disclosure */
+  .toc-mobile {
+    display: none;
+    margin: var(--space-4) 0;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .toc-mobile__summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .toc-mobile__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .toc-mobile[open] .toc-mobile__chevron {
+    transform: rotate(180deg);
+  }
+
+  .toc-mobile .toc-list {
+    padding: var(--space-1) var(--space-3) var(--space-3);
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .toc-mobile .toc-list a {
+    min-height: 2.5rem;
+    display: flex;
+    align-items: center;
+  }
+
+  @media (max-width: 1023px) {
+    .toc-sidebar {
+      display: none;
+    }
+
+    .toc-mobile {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  function initTocObserver() {
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+    if (links.length === 0) return;
+
+    const idToLink = new Map<string, HTMLAnchorElement>();
+    const targets: HTMLElement[] = [];
+
+    for (const link of links) {
+      const id = link.dataset.tocLink;
+      if (!id) continue;
+      const target = document.getElementById(id);
+      if (target) {
+        idToLink.set(id, link);
+        targets.push(target);
+      }
+    }
+
+    if (targets.length === 0) return;
+
+    const setActive = (id: string) => {
+      for (const [key, link] of idToLink) {
+        if (key === id) {
+          link.setAttribute('data-active', 'true');
+        } else {
+          link.removeAttribute('data-active');
+        }
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+        if (visible.length > 0 && visible[0].target.id) {
+          setActive(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-10% 0px -70% 0px', threshold: 0 }
+    );
+
+    targets.forEach((target) => observer.observe(target));
+    if (targets[0].id) setActive(targets[0].id);
+  }
+
+  initTocObserver();
+</script>

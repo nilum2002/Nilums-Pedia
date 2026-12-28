@@ -1,0 +1,76 @@
+---
+interface TabItem {
+  label: string;
+  href: string;
+  matchPrefix?: string;
+}
+
+const currentPath = Astro.url.pathname;
+
+const tabs: TabItem[] = [
+  { label: 'About', href: '/' },
+  { label: 'Articles', href: '/articles/', matchPrefix: '/articles/' },
+  { label: 'Projects', href: '/projects/', matchPrefix: '/projects/' },
+  { label: 'Research', href: '/research/', matchPrefix: '/research/' },
+  { label: 'CV', href: '/cv/', matchPrefix: '/cv/' },
+  { label: 'Moments', href: '/moments/', matchPrefix: '/moments/' },
+];
+
+function isActive(tab: TabItem): boolean {
+  if (tab.href === '/') return currentPath === '/';
+  return tab.matchPrefix ? currentPath.startsWith(tab.matchPrefix) : currentPath === tab.href;
+}
+---
+
+<nav class="article-tabs" data-pagefind-ignore aria-label="Portfolio sections">
+  <ul>
+    {
+      tabs.map((tab) => {
+        const active = isActive(tab);
+        return (
+          <li>
+            <a
+              href={tab.href}
+              class:list={['article-tabs__link', { 'article-tabs__link--active': active }]}
+              aria-current={active ? 'page' : undefined}
+            >
+              {tab.label}
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>
+
+<style>
+  .article-tabs {
+    border-bottom: 1px solid var(--color-border-subtle);
+    margin-bottom: var(--space-4);
+  }
+
+  .article-tabs ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .article-tabs__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: var(--space-1) 0;
+    font-size: 0.875rem;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+
+  .article-tabs__link--active {
+    color: light-dark(#202122, #fff);
+    font-weight: 600;
+    border-bottom-color: currentColor;
+  }
+</style>

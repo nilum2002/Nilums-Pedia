@@ -1,0 +1,99 @@
+---
+import '../../styles/research-detail.css';
+import tables from '../../data/lidarTables.json';
+import GitHubIcon from '../../components/GitHubIcon.astro';
+import ResearchTable from '../../components/ResearchTable.astro';
+import { title, authors, tags, highlights, bibtex, teaser, abstract, contributions, results } from '../../data/lidarResearch';
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const description = 'A real-time 2D LiDAR-based person detection and tracking pipeline for resource-constrained autonomous mobile robots in indoor environments.';
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2D LiDAR Person Detection and Tracking — Nilum Mudaliarachchi</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Code:wght@400;500&family=STIX+Two+Text:wght@400;500&display=swap" />
+</head>
+<body class="paper-body">
+  <main class="paper-page" data-pagefind-body>
+    <article>
+      <header class="paper-header">
+        <h1 class="paper-header__title">{title}</h1>
+        <div class="paper-header__authors">
+          {authors.map(([name, url]) => <span><a href={url}>{name}</a></span>)}
+        </div>
+        <div class="paper-header__affs">University of Moratuwa</div>
+        <div class="paper-header__buttons">
+          <a class="paper-header__btn" href="https://www.youtube.com/watch?v=41ILoJbbnBY" target="_blank" rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg><span>Video</span>
+          </a>
+          <a class="paper-header__btn" href="https://github.com/nilum2002/proactive-social-nav" target="_blank" rel="noopener">
+            <GitHubIcon /><span>Code</span>
+          </a>
+        </div>
+      </header>
+      <p class="paper-teaser">{teaser}</p>
+      <div class="paper-media paper-media--video">
+        <iframe src="https://www.youtube.com/embed/41ILoJbbnBY" title="Project video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <section class="paper-section">
+        <h2>Abstract</h2>
+        <p>{abstract}</p>
+      </section>
+      <section class="paper-section">
+        <h2>Key Ideas and Contributions</h2>
+        <ol class="paper-contribs">
+          {contributions.map(idea => <li><strong>{idea.title}.</strong> {idea.text}</li>)}
+        </ol>
+      </section>
+      <section class="paper-section">
+        <h2>Results</h2>
+        <div class="paper-stats">
+          {highlights.map(([value, label]) => (
+            <div class="paper-stat">
+              <span class="paper-stat__value">{value}</span>
+              <span class="paper-stat__label">{label}</span>
+            </div>
+          ))}
+        </div>
+        <p>{results}</p>
+        {tables.map((table, index) => <ResearchTable table={table} id={`results-${index}`} />)}
+      </section>
+      <section class="paper-section">
+        <h2>Citation</h2>
+        <div class="paper-bibtex">
+          <button type="button" class="paper-bibtex__copy" id="copy" aria-live="polite">Copy</button>
+          <pre><code id="bibtex">{bibtex}</code></pre>
+        </div>
+      </section>
+      <div class="paper-tags">{tags.map(tag => <span class="chip">{tag}</span>)}</div>
+    </article>
+  </main>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#copy');
+  const citation = document.querySelector('#bibtex');
+  if (button && citation) {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(citation.textContent ?? '');
+        button.textContent = 'Copied';
+      } catch {
+        window.getSelection()?.selectAllChildren(citation);
+        button.textContent = 'Selected for manual copying';
+      }
+      setTimeout(() => button.textContent = 'Copy', 1500);
+    });
+  }
+</script>
+</body>
+</html>

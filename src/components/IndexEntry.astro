@@ -1,0 +1,42 @@
+---
+interface Props {
+  title: string;
+  id?: string;
+  href?: string;
+  metadata?: string;
+  newTab?: boolean;
+}
+
+const { id, title, href, metadata, newTab = false } = Astro.props;
+---
+
+<article id={id} class="index-entry">
+  <h3>
+    {href ? (
+      <a href={href} target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener' : undefined}>{title}</a>
+    ) : title}
+  </h3>
+  {metadata && <p class="metadata">{metadata}</p>}
+  {Astro.slots.has('default') && <p class="summary"><slot /></p>}
+</article>
+
+<style>
+  .index-entry h3 {
+    margin: var(--space-6) 0 var(--space-2);
+    font: 700 clamp(1.25rem, 1rem + 0.8vw, 1.625rem) / 1.3 var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .index-entry .metadata {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+  }
+
+  .index-entry .summary {
+    padding: var(--space-4) clamp(1rem, 3vw, 1.5rem);
+    border-left: 3px solid var(--color-link);
+    background: var(--color-surface);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+</style>

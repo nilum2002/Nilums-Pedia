@@ -1,0 +1,45 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { PROFILE } from '../data/profile';
+
+const toc = [
+  { id: 'summary', label: 'Summary' },
+  { id: 'education', label: 'Education' },
+  { id: 'research-interests', label: 'Research interests' },
+  { id: 'document', label: 'Curriculum Vitae' },
+];
+---
+
+<ArticleLayout
+  title="Curriculum Vitae"
+  description={`Curriculum Vitae for ${PROFILE.fullName}.`}
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'CV' }]}
+  toc={toc}
+>
+  <SectionHeading id="summary">Summary</SectionHeading>
+  <p>
+    <strong>{PROFILE.fullName}</strong> — {PROFILE.degree} in {PROFILE.department},{' '}
+    {PROFILE.institution} ({PROFILE.location}).
+  </p>
+
+  <SectionHeading id="education">Education</SectionHeading>
+  <ul>
+    <li>
+      <strong>{PROFILE.institution}</strong> — {PROFILE.department} ({PROFILE.degree})
+    </li>
+  </ul>
+
+  <SectionHeading id="research-interests">Research interests</SectionHeading>
+  <ul>
+    {PROFILE.researchInterests.map((interest) => (
+      <li>{Array.isArray(interest) ? interest.join(' · ') : interest}</li>
+    ))}
+  </ul>
+
+  <SectionHeading id="document">Curriculum Vitae</SectionHeading>
+  <div class="wiki-notice">
+    <strong>PDF CV pending:</strong> Add a verified CV PDF under <code>public/</code> and
+    link it here once finalized.
+  </div>
+</ArticleLayout>

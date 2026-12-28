@@ -1,0 +1,148 @@
+---
+interface Props {
+  idPrefix?: string;
+}
+
+const { idPrefix = 'header' } = Astro.props;
+---
+
+<button
+  type="button"
+  class="theme-toggle"
+  data-theme-toggle
+  aria-label="Toggle color theme"
+  id={`${idPrefix}-theme-toggle`}
+>
+  <span class="theme-toggle__option theme-toggle__to-dark">
+    <span aria-hidden="true">☾</span>
+    <span class="theme-toggle__label">Dark</span>
+    <span class="sr-only">Switch to dark theme</span>
+  </span>
+  <span class="theme-toggle__option theme-toggle__to-light">
+    <span aria-hidden="true">☀</span>
+    <span class="theme-toggle__label">Light</span>
+    <span class="sr-only">Switch to light theme</span>
+  </span>
+</button>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 2.25rem;
+    padding: var(--space-1) var(--space-2);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--color-link);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .theme-toggle:hover {
+    text-decoration: underline;
+    background-color: var(--color-surface);
+    border-color: var(--color-border-subtle);
+  }
+
+  .theme-toggle__option {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  /* Default: follow system preference */
+  .theme-toggle__to-light {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .theme-toggle__to-dark {
+      display: none;
+    }
+    .theme-toggle__to-light {
+      display: inline-flex;
+    }
+  }
+
+  /* Explicit <meta name="color-scheme"> overrides */
+  :global(:root:has(> head > meta[name='color-scheme'][content='dark'])) .theme-toggle__to-dark {
+    display: none;
+  }
+  :global(:root:has(> head > meta[name='color-scheme'][content='dark'])) .theme-toggle__to-light {
+    display: inline-flex;
+  }
+
+  :global(:root:has(> head > meta[name='color-scheme'][content='light'])) .theme-toggle__to-dark {
+    display: inline-flex;
+  }
+  :global(:root:has(> head > meta[name='color-scheme'][content='light'])) .theme-toggle__to-light {
+    display: none;
+  }
+</style>
+
+<script>
+  function initThemeToggles() {
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+    if (!meta) return;
+
+    const getSystemTheme = (): 'light' | 'dark' =>
+      window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+    const getStoredTheme = (): 'light' | 'dark' | null => {
+      try {
+        const value = localStorage.getItem('color-scheme');
+        return value === 'light' || value === 'dark' ? value : null;
+      } catch {
+        return null;
+      }
+    };
+
+    const getRenderedTheme = (): 'light' | 'dark' =>
+      getStoredTheme() ?? getSystemTheme();
+
+    const applyStoredTheme = (value: 'light' | 'dark' | null) => {
+      meta.content = value ?? 'light dark';
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+
+      btn.addEventListener('click', () => {
+        const current = getRenderedTheme();
+        const target: 'light' | 'dark' = current === 'dark' ? 'light' : 'dark';
+        const system = getSystemTheme();
+
+        if (target === system) {
+          try {
+            localStorage.removeItem('color-scheme');
+          } catch {
+            // Ignore storage restrictions
+          }
+          applyStoredTheme(null);
+        } else {
+          try {
+            localStorage.setItem('color-scheme', target);
+          } catch {
+            // Ignore storage restrictions
+          }
+          applyStoredTheme(target);
+        }
+      });
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'color-scheme') {
+        const next =
+          event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : null;
+        applyStoredTheme(next);
+      }
+    });
+  }
+
+  initThemeToggles();
+</script>

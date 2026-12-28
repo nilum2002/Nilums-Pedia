@@ -1,0 +1,51 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { PROFILE } from '../data/profile';
+
+const activeLinks = PROFILE.externalLinks.filter((link) => Boolean(link.url));
+const toc = [
+  { id: 'affiliation', label: 'Affiliation' },
+  { id: 'profiles', label: 'Profiles and links' },
+];
+---
+
+<ArticleLayout
+  title="Contact"
+  description={`Contact and external profiles for ${PROFILE.fullName}.`}
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+  toc={toc}
+>
+  <SectionHeading id="affiliation">Affiliation</SectionHeading>
+  <p>
+    {PROFILE.fullName}
+    <br />
+    Department of {PROFILE.department}
+    <br />
+    <a href={PROFILE.institutionUrl} rel="noopener noreferrer" target="_blank">
+      {PROFILE.institution}
+    </a>
+    <br />
+    {PROFILE.location}
+  </p>
+
+  <SectionHeading id="profiles">Profiles and links</SectionHeading>
+  {
+    activeLinks.length > 0 ? (
+      <ul>
+        {activeLinks.map((link) => (
+          <li>
+            <a href={link.url!} rel="noopener noreferrer" target="_blank">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="wiki-notice">
+        <strong>External links not yet configured:</strong> Add verified GitHub, LinkedIn,
+        Google Scholar, or email links in <code>src/data/profile.ts</code>.
+      </div>
+    )
+  }
+</ArticleLayout>
