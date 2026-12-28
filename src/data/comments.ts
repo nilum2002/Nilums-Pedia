@@ -10,7 +10,7 @@ export interface GiscusConfig {
 }
 
 export const GISCUS_CONFIG: GiscusConfig = {
-  repo: '',
+  repo: 'https://github.com/nilum2002/Nilums-Pedia',
   repoId: '',
   category: 'General',
   categoryId: '',
