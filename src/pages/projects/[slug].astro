@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import ProjectInfobox from '../../components/ProjectInfobox.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import References from '../../components/References.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content, headings } = await render(project);
+
+const toc = [
+  ...headings
+    .filter((h) => h.depth === 2 || h.depth === 3)
+    .map((h) => ({
+      id: h.slug,
+      label: h.text,
+      level: (h.depth === 3 ? 3 : 2) as 2 | 3,
+    })),
+  ...(project.data.references.length > 0
+    ? [{ id: 'references', label: 'References', level: 2 as const }]
+    : []),
+];
+---
+
+<ArticleLayout
+  title={project.data.title}
+  description={project.data.summary}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Projects', href: '/projects/' },
+    { label: project.data.title },
+  ]}
+  toc={toc}
+>
+  <ProjectInfobox
+    slot="infobox"
+    title={project.data.title}
+    status={project.data.status}
+    role={project.data.role}
+    dates={project.data.dates}
+    technologies={project.data.technologies}
+    repositoryUrl={project.data.repositoryUrl}
+    demoUrl={project.data.demoUrl}
+    image={project.data.image}
+  />
+
+  <p>{project.data.summary}</p>
+  <Content />
+
+  {
+    project.data.references.length > 0 && (
+      <>
+        <SectionHeading id="references">References</SectionHeading>
+        <References items={project.data.references} />
+      </>
+    )
+  }
+</ArticleLayout>

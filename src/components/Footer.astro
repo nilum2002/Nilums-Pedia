@@ -1,0 +1,53 @@
+---
+import { PROFILE } from '../data/profile';
+---
+
+<footer class="site-footer">
+  <div class="page-shell site-footer__inner">
+    <p class="site-footer__summary">
+      {PROFILE.siteName} — {PROFILE.fullName} ({PROFILE.department}, {PROFILE.institution}).
+      Encyclopedia-style personal academic &amp; robotics portfolio.
+    </p>
+    <nav class="site-footer__nav" aria-label="Footer navigation">
+      <a href="/research/">Research</a>
+      <a href="/projects/">Projects</a>
+      <a href="/articles/">Articles</a>
+      <a href="/cv/">CV</a>
+      <a href="/moments/">Moments</a>
+      <a href="/contact/">Contact</a>
+      <a href="/search/">Search</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    border-top: 1px solid var(--color-border-subtle);
+    background-color: var(--color-surface);
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+  }
+
+  .site-footer__inner {
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .site-footer__summary {
+    margin: 0;
+  }
+
+  .site-footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+  }
+</style>

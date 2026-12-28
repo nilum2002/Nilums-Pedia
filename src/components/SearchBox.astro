@@ -1,0 +1,83 @@
+---
+interface Props {
+  placeholder?: string;
+  inputId?: string;
+  initialQuery?: string;
+}
+
+const {
+  placeholder = 'Search NilumPedia',
+  inputId = 'site-search-input',
+  initialQuery = '',
+} = Astro.props;
+---
+
+<form class="search-box" role="search" action="/search/" method="get">
+  <label class="sr-only" for={inputId}>Search portfolio</label>
+  <input
+    id={inputId}
+    class="search-box__input"
+    type="search"
+    name="q"
+    value={initialQuery}
+    placeholder={placeholder}
+    autocomplete="off"
+  />
+  <button class="search-box__button" type="submit">Search</button>
+</form>
+
+<style>
+  .search-box {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 18rem;
+  }
+
+  .search-box__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 2.25rem;
+    padding: 0 var(--space-3);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-right: 0;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  }
+
+  .search-box__input::placeholder {
+    color: var(--color-text-secondary);
+  }
+
+  .search-box__button {
+    min-height: 2.25rem;
+    padding: 0 var(--space-3);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .search-box__button:hover {
+    background-color: var(--color-surface-alt);
+  }
+
+  @media (max-width: 768px) {
+    .search-box {
+      max-width: none;
+    }
+
+    .search-box__input,
+    .search-box__button {
+      min-height: 2.75rem; /* ~44px touch target on mobile */
+    }
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { PROFILE } from '../data/profile';
+
+const toc = [
+  { id: 'highlights', label: 'Highlights' },
+  { id: 'archive', label: 'Archive' },
+];
+---
+
+<ArticleLayout
+  title="Moments"
+  description={`Academic, robotics, and project milestones and moments for ${PROFILE.fullName}.`}
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Moments' }]}
+  toc={toc}
+>
+  <SectionHeading id="highlights">Highlights</SectionHeading>
+  <div class="wiki-notice">
+    <strong>No moments published yet.</strong> Verified workshops, robotics builds,
+    competitions, and academic milestones will be added here.
+  </div>
+
+  <SectionHeading id="archive">Archive</SectionHeading>
+  <div class="wiki-notice">
+    <strong>Pending entries:</strong> Photos and brief factual notes from verified
+    events and lab sessions can be documented here with captions and dates.
+  </div>
+</ArticleLayout>

@@ -1,0 +1,207 @@
+---
+import { PROFILE } from '../data/profile';
+import SearchBox from './SearchBox.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'Biography' },
+  { href: '/education/', label: 'Education' },
+  { href: '/research/', label: 'Research' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/articles/', label: 'Articles' },
+  { href: '/cv/', label: 'CV' },
+  { href: '/moments/', label: 'Moments' },
+  { href: '/contact/', label: 'Contact' },
+];
+
+function isCurrent(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<header class="site-header">
+  <div class="page-shell site-header__inner">
+    <div class="site-header__top">
+      <div class="site-header__brand-group">
+        <details class="mobile-menu">
+          <summary class="mobile-menu__trigger" aria-label="Open navigation menu">
+            <span aria-hidden="true">☰</span>
+          </summary>
+          <nav class="mobile-menu__drawer" aria-label="Primary mobile navigation">
+            <ul>
+              {
+                navLinks.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      aria-current={isCurrent(item.href) ? 'page' : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        </details>
+
+        <a href="/" class="site-header__brand">
+          <span class="site-header__wordmark">{PROFILE.siteName}</span>
+          <span class="site-header__subtitle">{PROFILE.siteSubtitle}</span>
+        </a>
+      </div>
+
+      <div class="site-header__controls">
+        <div class="site-header__desktop-search">
+          <SearchBox inputId="header-search-desktop" />
+        </div>
+        <ThemeToggle idPrefix="header" />
+      </div>
+    </div>
+
+    <div class="site-header__mobile-search">
+      <SearchBox inputId="header-search-mobile" placeholder="Search portfolio" />
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-header__inner {
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-3);
+  }
+
+  .site-header__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .site-header__brand-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .site-header__brand {
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .site-header__brand:visited {
+    color: var(--color-text);
+  }
+
+  .site-header__brand:hover {
+    text-decoration: none;
+  }
+
+  .site-header__wordmark {
+    font-family: var(--font-serif);
+    font-size: 1.375rem;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
+    color: var(--color-text);
+  }
+
+  .site-header__subtitle {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    line-height: 1.25;
+  }
+
+  .site-header__controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-shrink: 0;
+  }
+
+  .site-header__mobile-search {
+    display: none;
+    margin-top: var(--space-3);
+  }
+
+  .mobile-menu {
+    display: none;
+    position: relative;
+  }
+
+  .mobile-menu__trigger {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: 1.125rem;
+    cursor: pointer;
+  }
+
+  .mobile-menu__trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-menu__drawer {
+    position: absolute;
+    top: calc(100% + var(--space-1));
+    left: 0;
+    z-index: 50;
+    min-width: 13rem;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+    padding: var(--space-2) 0;
+  }
+
+  .mobile-menu__drawer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mobile-menu__drawer a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.9375rem;
+  }
+
+  .mobile-menu__drawer a[aria-current='page'] {
+    font-weight: 600;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  @media (max-width: 768px) {
+    .mobile-menu {
+      display: block;
+    }
+
+    .site-header__desktop-search {
+      display: none;
+    }
+
+    .site-header__mobile-search {
+      display: block;
+    }
+  }
+</style>

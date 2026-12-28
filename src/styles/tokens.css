@@ -1,0 +1,61 @@
+/*
+ * Design tokens for AstroPedia / NilumPedia.
+ * Uses CSS `color-scheme: light dark` + `light-dark()` so theme overrides
+ * via <meta name="color-scheme"> work without JS-applied body classes.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Surface & text tokens */
+  --color-bg: light-dark(#ffffff, #101418);
+  --color-surface: light-dark(#f8f9fa, #20252b);
+  --color-surface-alt: light-dark(#eaecf0, #272d35);
+  --color-text: light-dark(#202122, #eaecf0);
+  --color-text-secondary: light-dark(#54595d, #a2a9b1);
+  --color-border: light-dark(#a2a9b1, #54595d);
+  --color-border-subtle: light-dark(#eaecf0, #363c43);
+  --color-link: light-dark(#3366cc, #88a3e8);
+  --color-link-visited: light-dark(#795cb2, #b8a5e7);
+  --color-focus: light-dark(#3366cc, #88a3e8);
+  --color-notice-bg: light-dark(#f8f9fa, #1a2026);
+
+  /* Typography */
+  --font-serif: Georgia, 'Linux Libertine', 'Times New Roman', serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
+
+  --text-body: 1rem;
+  --leading-body: 1.65;
+  --text-h1: 2rem;
+  --text-h2: 1.5rem;
+  --text-h3: 1.1875rem;
+  --text-caption: 0.8125rem;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-12: 3rem;    /* 48px */
+
+  /* Layout */
+  --max-width-page: 90rem;      /* 1440px */
+  --width-sidebar: 13.75rem;    /* 220px */
+  --width-infobox: 17.5rem;     /* 280px */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
+
+/* Reflect explicit <meta name="color-scheme"> overrides */
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}

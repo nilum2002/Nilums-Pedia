@@ -1,0 +1,57 @@
+---
+export interface ReferenceEntry {
+  id: string;
+  title: string;
+  url?: string;
+  kind?: 'repository' | 'paper' | 'documentation' | 'other';
+  note?: string;
+}
+
+interface Props {
+  items: ReferenceEntry[];
+}
+
+const { items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <ol class="references-list">
+      {items.map((item, idx) => (
+        <li id={item.id || `ref-${idx + 1}`}>
+          <span class="references-list__title">{item.title}</span>
+          {item.kind && item.kind !== 'other' && (
+            <span class="references-list__kind"> [{item.kind}]</span>
+          )}
+          {item.url && (
+            <>
+              {' — '}
+              <a href={item.url} rel="noopener noreferrer" target="_blank">
+                {item.url}
+              </a>
+            </>
+          )}
+          {item.note && <span class="references-list__note"> ({item.note})</span>}
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+<style>
+  .references-list {
+    font-size: 0.875rem;
+    color: var(--color-text);
+    padding-left: var(--space-6);
+    margin: var(--space-2) 0 var(--space-4);
+  }
+
+  .references-list li + li {
+    margin-top: var(--space-2);
+  }
+
+  .references-list__kind,
+  .references-list__note {
+    color: var(--color-text-secondary);
+  }
+</style>

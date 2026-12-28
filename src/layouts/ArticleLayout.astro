@@ -1,0 +1,81 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs, { type BreadcrumbItem } from '../components/Breadcrumbs.astro';
+import ArticleTabs from '../components/ArticleTabs.astro';
+import ContentsSidebar, { type TocItem } from '../components/ContentsSidebar.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  toc?: TocItem[];
+  jsonLd?: Record<string, unknown>;
+  pagefindIgnore?: boolean;
+}
+
+const {
+  title,
+  description,
+  breadcrumbs = [],
+  toc = [],
+  jsonLd,
+  pagefindIgnore = false,
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <div class="article-layout">
+    <ContentsSidebar items={toc} variant="desktop" />
+
+    <main
+      id="main-content"
+      class="article-main"
+      data-pagefind-body={pagefindIgnore ? undefined : true}
+    >
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="article-title">{title}</h1>
+      <ArticleTabs />
+
+      <div class="article-body">
+        <slot name="infobox" />
+        <ContentsSidebar items={toc} variant="mobile" />
+        <div class="article-prose">
+          <slot />
+        </div>
+      </div>
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .article-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-8);
+    padding-top: var(--space-6);
+  }
+
+  .article-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 68rem;
+  }
+
+  .article-body {
+    display: flow-root;
+  }
+
+  .article-prose {
+    max-width: 48rem;
+  }
+
+  @media (max-width: 1023px) {
+    .article-layout {
+      display: block;
+    }
+
+    .article-prose {
+      max-width: none;
+    }
+  }
+</style>

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1060" viewBox="0 0 1200 1060">
+<rect width="1200" height="1060" fill="#eef0f3"/>
+<text x="24" y="33" font-size="25" fill="#202122" font-family="Georgia,serif">AstroPedia — visual design reference</text>
+<text x="24" y="55" font-size="14" fill="#54595d" font-family="Arial,sans-serif">Original wireframes • desktop biography, technical article and mobile</text>
+<text x="24" y="85" font-size="15" fill="#202122" font-family="Arial,sans-serif">01 / Desktop biography</text>
+<rect x="24" y="97" width="810" height="430" fill="#fff" stroke="#a2a9b1"/>
+<text x="40" y="125" font-size="20" fill="#202122" font-family="Georgia,serif">NILUMPEDIA</text>
+<text x="40" y="140" font-size="10" fill="#202122" font-family="Arial,sans-serif">Personal &amp; research encyclopedia</text>
+<rect x="614" y="109" width="150" height="26" fill="#fff" stroke="#a2a9b1"/>
+<text x="624" y="126" font-size="12" fill="#202122" font-family="Arial,sans-serif">Search</text>
+<text x="779" y="126" font-size="11" fill="#3366cc" font-family="Arial,sans-serif">Theme</text>
+<rect x="39" y="151" width="780" height="1" fill="#a2a9b1" stroke="none"/>
+<text x="40" y="179" font-size="13" fill="#202122" font-family="Arial,sans-serif">Contents</text>
+<text x="40" y="203" font-size="12" fill="#3366cc" font-family="Arial,sans-serif">Introduction</text>
+<text x="40" y="226" font-size="12" fill="#3366cc" font-family="Arial,sans-serif">Education</text>
+<text x="40" y="249" font-size="12" fill="#3366cc" font-family="Arial,sans-serif">Research interests</text>
+<text x="40" y="272" font-size="12" fill="#3366cc" font-family="Arial,sans-serif">Projects</text>
+<text x="40" y="295" font-size="12" fill="#3366cc" font-family="Arial,sans-serif">References</text>
+<text x="190" y="182" font-size="25" fill="#202122" font-family="Georgia,serif">Nilum Sachithya</text>
+<rect x="190" y="192" width="628" height="1" fill="#a2a9b1" stroke="none"/>
+<text x="190" y="210" font-size="12" fill="#3366cc" font-family="Arial,sans-serif">Article     Projects     Research     CV</text>
+<rect x="190" y="218" width="628" height="1" fill="#a2a9b1" stroke="none"/>
+<rect x="190" y="234" width="435" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="190" y="251" width="435" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="190" y="268" width="435" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="190" y="285" width="313.2" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="640" y="231" width="178" height="216" fill="#f8f9fa" stroke="#a2a9b1"/>
+<rect x="646" y="237" width="166" height="24" fill="#eaecf0" stroke="none"/>
+<text x="653" y="254" font-size="14" fill="#202122" font-family="Arial,sans-serif">Profile</text>
+<rect x="675" y="270" width="108" height="83" fill="#d9dde2" stroke="none"/>
+<text x="686" y="315" font-size="12" fill="#202122" font-family="Arial,sans-serif">Portrait</text>
+<text x="650" y="372" font-size="11" fill="#202122" font-family="Arial,sans-serif">Education / role</text>
+<text x="650" y="389" font-size="11" fill="#202122" font-family="Arial,sans-serif">Field / stack</text>
+<text x="650" y="406" font-size="11" fill="#202122" font-family="Arial,sans-serif">Research / status</text>
+<text x="650" y="423" font-size="11" fill="#3366cc" font-family="Arial,sans-serif">External links</text>
+<text x="190" y="315" font-size="18" fill="#202122" font-family="Georgia,serif">Education</text>
+<rect x="190" y="321" width="435" height="1" fill="#a2a9b1" stroke="none"/>
+<rect x="190" y="332" width="435" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="190" y="349" width="313.2" height="5" fill="#d9dde2" stroke="none"/>
+<text x="190" y="380" font-size="18" fill="#202122" font-family="Georgia,serif">Research interests</text>
+<rect x="190" y="386" width="435" height="1" fill="#a2a9b1" stroke="none"/>
+<rect x="190" y="397" width="435" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="190" y="414" width="313.2" height="5" fill="#d9dde2" stroke="none"/>
+<text x="190" y="445" font-size="18" fill="#202122" font-family="Georgia,serif">Selected projects</text>
+<rect x="190" y="451" width="435" height="1" fill="#a2a9b1" stroke="none"/>
+<rect x="190" y="462" width="435" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="190" y="479" width="313.2" height="5" fill="#d9dde2" stroke="none"/>
+<text x="190" y="513" font-size="12" fill="#3366cc" font-family="Arial,sans-serif">References  ·  External links</text>
+<text x="24" y="558" font-size="15" fill="#202122" font-family="Arial,sans-serif">02 / Desktop project article</text>
+<rect x="24" y="570" width="810" height="430" fill="#fff" stroke="#a2a9b1"/>
+<text x="40" y="598" font-size="20" fill="#202122" font-family="Georgia,serif">NILUMPEDIA</text>
+<text x="40" y="613" font-size="10" fill="#202122" font-family="Arial,sans-serif">Personal &amp; research encyclopedia</text>
+<rect x="614" y="582" width="150" height="26" fill="#fff" stroke="#a2a9b1"/>
+<text x="624" y="599" font-size="12" fill="#202122" font-family="Arial,sans-serif">Search</text>
+<text x="779" y="599" font-size="11" fill="#3366cc" font-family="Arial,sans-serif">Theme</text>
+<rect x="39" y="624" width="780" height="1" fill="#a2a9b1" stroke="none"/>
+<text x="40" y="652" font-size="13" fill="#202122" font-family="Arial,sans-serif">Contents</text>
+<text x="40" y="676" font-size="12" fill="#3366cc" font-family="Arial,sans-serif">Overview</text>
+<text x="40" y="699" font-size="12" fill="#3366cc" font-family="Arial,sans-serif">Architecture</text>
+<text x="40" y="722" font-size="12" fill="#3366cc" font-family="Arial,sans-serif">Contributions</text>
+<text x="40" y="745" font-size="12" fill="#3366cc" font-family="Arial,sans-serif">Evaluation</text>
+<text x="40" y="768" font-size="12" fill="#3366cc" font-family="Arial,sans-serif">References</text>
+<text x="190" y="655" font-size="25" fill="#202122" font-family="Georgia,serif">ROSbot development</text>
+<rect x="190" y="665" width="628" height="1" fill="#a2a9b1" stroke="none"/>
+<text x="190" y="683" font-size="12" fill="#3366cc" font-family="Arial,sans-serif">Article     Projects     Research     CV</text>
+<rect x="190" y="691" width="628" height="1" fill="#a2a9b1" stroke="none"/>
+<rect x="190" y="707" width="435" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="190" y="724" width="435" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="190" y="741" width="435" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="190" y="758" width="313.2" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="640" y="704" width="178" height="216" fill="#f8f9fa" stroke="#a2a9b1"/>
+<rect x="646" y="710" width="166" height="24" fill="#eaecf0" stroke="none"/>
+<text x="653" y="727" font-size="14" fill="#202122" font-family="Arial,sans-serif">Project details</text>
+<rect x="675" y="743" width="108" height="83" fill="#d9dde2" stroke="none"/>
+<text x="686" y="788" font-size="12" fill="#202122" font-family="Arial,sans-serif">Robot image</text>
+<text x="650" y="845" font-size="11" fill="#202122" font-family="Arial,sans-serif">Education / role</text>
+<text x="650" y="862" font-size="11" fill="#202122" font-family="Arial,sans-serif">Field / stack</text>
+<text x="650" y="879" font-size="11" fill="#202122" font-family="Arial,sans-serif">Research / status</text>
+<text x="650" y="896" font-size="11" fill="#3366cc" font-family="Arial,sans-serif">External links</text>
+<text x="190" y="788" font-size="18" fill="#202122" font-family="Georgia,serif">Architecture</text>
+<rect x="190" y="794" width="435" height="1" fill="#a2a9b1" stroke="none"/>
+<rect x="190" y="805" width="435" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="190" y="822" width="313.2" height="5" fill="#d9dde2" stroke="none"/>
+<text x="190" y="853" font-size="18" fill="#202122" font-family="Georgia,serif">Personal contributions</text>
+<rect x="190" y="859" width="435" height="1" fill="#a2a9b1" stroke="none"/>
+<rect x="190" y="870" width="435" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="190" y="887" width="313.2" height="5" fill="#d9dde2" stroke="none"/>
+<text x="190" y="918" font-size="18" fill="#202122" font-family="Georgia,serif">Evaluation</text>
+<rect x="190" y="924" width="435" height="1" fill="#a2a9b1" stroke="none"/>
+<rect x="190" y="935" width="435" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="190" y="952" width="313.2" height="5" fill="#d9dde2" stroke="none"/>
+<text x="190" y="986" font-size="12" fill="#3366cc" font-family="Arial,sans-serif">References  ·  External links</text>
+<text x="862" y="85" font-size="15" fill="#202122" font-family="Arial,sans-serif">03 / Mobile biography</text>
+<rect x="862" y="97" width="314" height="903" fill="#fff" stroke="#a2a9b1"/>
+<text x="877" y="127" font-size="19" fill="#202122" font-family="Georgia,serif">☰  NILUMPEDIA</text>
+<text x="1112" y="126" font-size="11" fill="#3366cc" font-family="Arial,sans-serif">Theme</text>
+<rect x="877" y="142" width="284" height="30" fill="#fff" stroke="#a2a9b1"/>
+<text x="887" y="162" font-size="13" fill="#202122" font-family="Arial,sans-serif">Search portfolio</text>
+<text x="877" y="206" font-size="26" fill="#202122" font-family="Georgia,serif">Nilum Sachithya</text>
+<rect x="877" y="216" width="284" height="1" fill="#a2a9b1" stroke="none"/>
+<text x="877" y="237" font-size="12" fill="#3366cc" font-family="Arial,sans-serif">Article    Projects    Research    CV</text>
+<rect x="877" y="252" width="284" height="246" fill="#f8f9fa" stroke="#a2a9b1"/>
+<rect x="885" y="260" width="268" height="27" fill="#eaecf0" stroke="none"/>
+<text x="896" y="278" font-size="15" fill="#202122" font-family="Arial,sans-serif">Profile</text>
+<rect x="956" y="296" width="126" height="105" fill="#d9dde2" stroke="none"/>
+<text x="992" y="353" font-size="13" fill="#202122" font-family="Arial,sans-serif">Portrait</text>
+<text x="887" y="421" font-size="12" fill="#202122" font-family="Arial,sans-serif">Education: University of Moratuwa</text>
+<text x="887" y="441" font-size="12" fill="#202122" font-family="Arial,sans-serif">Field: Computer Science &amp; Engineering</text>
+<text x="887" y="461" font-size="12" fill="#202122" font-family="Arial,sans-serif">Interests: Robotics research</text>
+<text x="887" y="481" font-size="12" fill="#3366cc" font-family="Arial,sans-serif">GitHub · LinkedIn</text>
+<rect x="877" y="513" width="284" height="35" fill="#f8f9fa" stroke="#a2a9b1"/>
+<text x="887" y="535" font-size="14" fill="#202122" font-family="Arial,sans-serif">Contents  ▾</text>
+<rect x="877" y="568" width="284" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="877" y="585" width="284" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="877" y="602" width="284" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="877" y="619" width="204.48" height="5" fill="#d9dde2" stroke="none"/>
+<text x="877" y="657" font-size="20" fill="#202122" font-family="Georgia,serif">Education</text>
+<rect x="877" y="664" width="284" height="1" fill="#a2a9b1" stroke="none"/>
+<rect x="877" y="677" width="284" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="877" y="694" width="204.48" height="5" fill="#d9dde2" stroke="none"/>
+<text x="877" y="734" font-size="20" fill="#202122" font-family="Georgia,serif">Research interests</text>
+<rect x="877" y="741" width="284" height="1" fill="#a2a9b1" stroke="none"/>
+<rect x="877" y="754" width="284" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="877" y="771" width="204.48" height="5" fill="#d9dde2" stroke="none"/>
+<text x="877" y="811" font-size="20" fill="#202122" font-family="Georgia,serif">Selected projects</text>
+<rect x="877" y="818" width="284" height="1" fill="#a2a9b1" stroke="none"/>
+<rect x="877" y="831" width="284" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="877" y="848" width="204.48" height="5" fill="#d9dde2" stroke="none"/>
+<text x="877" y="888" font-size="20" fill="#202122" font-family="Georgia,serif">References</text>
+<rect x="877" y="895" width="284" height="1" fill="#a2a9b1" stroke="none"/>
+<rect x="877" y="908" width="284" height="5" fill="#d9dde2" stroke="none"/>
+<rect x="877" y="925" width="204.48" height="5" fill="#d9dde2" stroke="none"/>
+<text x="24" y="1034" font-size="13" fill="#54595d" font-family="Arial,sans-serif">Layout schematic • light theme • placeholder content • not a live website</text>
+</svg>

@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { PROFILE } from '../../data/profile';
+
+const publishedProjects = await getCollection('projects', ({ data }) => !data.draft);
+
+const toc = [{ id: 'project-index', label: 'Project index' }];
+---
+
+<ArticleLayout
+  title="Projects"
+  description={`Technical project articles by ${PROFILE.fullName}.`}
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Projects' }]}
+  toc={toc}
+>
+  <SectionHeading id="project-index">Project index</SectionHeading>
+
+  {
+    publishedProjects.length > 0 ? (
+      <ul class="index-list">
+        {publishedProjects.map((project) => (
+          <li>
+            <a href={`/projects/${project.id}/`}>
+              <strong>{project.data.title}</strong>
+            </a>{' '}
+            <span class="index-list__meta">({project.data.status})</span>
+            <p class="index-list__summary">{project.data.summary}</p>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="wiki-notice">
+        <strong>No published project articles yet.</strong> Draft seeds exist in{' '}
+        <code>src/content/projects/</code> and will appear here once verified and marked{' '}
+        <code>draft: false</code>.
+      </div>
+    )
+  }
+</ArticleLayout>
+
+<style>
+  .index-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .index-list li {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .index-list__meta {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    text-transform: capitalize;
+  }
+
+  .index-list__summary {
+    margin: var(--space-1) 0 0;
+  }
+</style>

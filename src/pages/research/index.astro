@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { PROFILE } from '../../data/profile';
+
+const publishedPublications = await getCollection('publications', ({ data }) => !data.draft);
+
+const toc = [
+  { id: 'interests', label: 'Research interests' },
+  { id: 'experience', label: 'Research experience' },
+  { id: 'publications', label: 'Publications' },
+];
+---
+
+<ArticleLayout
+  title="Research"
+  description={`Research interests and academic focus areas of ${PROFILE.fullName}.`}
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Research' }]}
+  toc={toc}
+>
+  <SectionHeading id="interests">Research interests</SectionHeading>
+  <p>
+    {PROFILE.fullName}&apos;s primary academic interests center on robotics and
+    autonomous systems. The following topics represent active areas of study and
+    exploration rather than completed research outputs:
+  </p>
+  <ul>
+    {PROFILE.researchInterests.map((interest) => <li>{interest}</li>)}
+  </ul>
+
+  <SectionHeading id="experience">Research experience</SectionHeading>
+  <div class="wiki-notice">
+    <strong>Pending verification:</strong> Formal research assistantships, laboratory
+    affiliations, and supervised projects will be listed here once confirmed.
+  </div>
+
+  <SectionHeading id="publications">Publications</SectionHeading>
+  {
+    publishedPublications.length > 0 ? (
+      <ul>
+        {publishedPublications.map((pub) => (
+          <li>
+            <strong>{pub.data.title}</strong> ({pub.data.year}) — {pub.data.venue}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>
+        No verified publications are currently listed. See the{' '}
+        <a href="/research/publications/">Publications</a> page for updates.
+      </p>
+    )
+  }
+</ArticleLayout>

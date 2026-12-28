@@ -1,0 +1,163 @@
+---
+interface Props {
+  title: string;
+  status: string;
+  role: string;
+  dates?: string;
+  technologies?: string[];
+  repositoryUrl?: string;
+  demoUrl?: string;
+  image?: {
+    src: string;
+    alt: string;
+    caption?: string;
+  };
+}
+
+const {
+  title,
+  status,
+  role,
+  dates,
+  technologies = [],
+  repositoryUrl,
+  demoUrl,
+  image,
+} = Astro.props;
+---
+
+<aside class="infobox" aria-label="Project details">
+  <div class="infobox__header">{title}</div>
+
+  {
+    image && (
+      <figure class="infobox__media">
+        <img src={image.src} alt={image.alt} loading="eager" />
+        {image.caption && <figcaption>{image.caption}</figcaption>}
+      </figure>
+    )
+  }
+
+  <dl class="infobox__rows">
+    <div class="infobox__row">
+      <dt>Status</dt>
+      <dd class="infobox__status">{status}</dd>
+    </div>
+    <div class="infobox__row">
+      <dt>Role</dt>
+      <dd>{role}</dd>
+    </div>
+    {
+      dates && (
+        <div class="infobox__row">
+          <dt>Dates</dt>
+          <dd>{dates}</dd>
+        </div>
+      )
+    }
+    {
+      technologies.length > 0 && (
+        <div class="infobox__row">
+          <dt>Stack</dt>
+          <dd>{technologies.join(', ')}</dd>
+        </div>
+      )
+    }
+    {
+      (repositoryUrl || demoUrl) && (
+        <div class="infobox__row">
+          <dt>Links</dt>
+          <dd>
+            {repositoryUrl && (
+              <a href={repositoryUrl} rel="noopener noreferrer" target="_blank">
+                Repository
+              </a>
+            )}
+            {repositoryUrl && demoUrl && ' · '}
+            {demoUrl && (
+              <a href={demoUrl} rel="noopener noreferrer" target="_blank">
+                Demo
+              </a>
+            )}
+          </dd>
+        </div>
+      )
+    }
+  </dl>
+</aside>
+
+<style>
+  .infobox {
+    float: right;
+    clear: right;
+    width: var(--width-infobox);
+    margin: 0 0 var(--space-4) var(--space-6);
+    padding: var(--space-2);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  .infobox__header {
+    background-color: var(--color-surface-alt);
+    padding: var(--space-1) var(--space-2);
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.875rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .infobox__media {
+    margin: 0 0 var(--space-2);
+    text-align: center;
+  }
+
+  .infobox__media img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .infobox__media figcaption {
+    margin-top: var(--space-1);
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+  }
+
+  .infobox__rows {
+    margin: 0;
+  }
+
+  .infobox__row {
+    display: grid;
+    grid-template-columns: 5.25rem 1fr;
+    gap: var(--space-2);
+    padding: var(--space-1) 0;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .infobox__row dt {
+    font-weight: 600;
+  }
+
+  .infobox__row dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .infobox__status {
+    text-transform: capitalize;
+  }
+
+  @media (max-width: 768px) {
+    .infobox {
+      float: none;
+      width: 100%;
+      margin: 0 0 var(--space-4) 0;
+    }
+  }
+</style>
