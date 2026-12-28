@@ -24,7 +24,7 @@ html {
 
 body {
   margin: 0;
-  padding-bottom: 6.5rem;
+  padding-bottom: 4.5rem;
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
@@ -35,17 +35,13 @@ body {
 
 @media (max-width: 768px) {
   body {
-    padding-bottom: 8.5rem;
+    padding-bottom: 5.5rem;
   }
 }
 
 a {
   color: var(--color-link);
   text-decoration: none;
-}
-
-a:visited {
-  color: var(--color-link-visited);
 }
 
 a:hover {
@@ -120,7 +116,8 @@ h4 {
   border-bottom: 1px solid var(--color-border);
 }
 
-.section-heading {
+.section-heading,
+.project-content > h2 {
   font-family: var(--font-serif);
   font-size: var(--text-h2);
   font-weight: 400;
@@ -145,7 +142,8 @@ h4 {
     font-size: 1.625rem;
   }
 
-  .section-heading {
+  .section-heading,
+  .project-content > h2 {
     font-size: 1.3125rem;
   }
 }
@@ -153,6 +151,15 @@ h4 {
 /* Prose formatting */
 .article-prose p {
   margin: 0 0 var(--space-4);
+}
+
+.article-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: var(--space-4) 0;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
 }
 
 .article-prose ul,
@@ -256,4 +263,22 @@ h4 {
   content: '/';
   margin-right: var(--space-1);
   color: var(--color-text-secondary);
+}
+
+/* Back link for article / moment posts */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-3);
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.875rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.back-link:hover {
+  border-color: var(--color-border);
+  text-decoration: none;
 }

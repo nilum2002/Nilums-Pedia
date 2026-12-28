@@ -1,0 +1,16 @@
+---
+import IndexEntry from './IndexEntry.astro';
+import { title as lidarTitle } from '../data/lidarResearch';
+---
+
+<IndexEntry
+  title={lidarTitle}
+  href="/research/r-02/"
+  newTab
+  metadata="University of Moratuwa · Semester 5 project · July–September 2026"
+>
+  Our system lets a mobile robot track people indoors without an onboard GPU. A Raspberry Pi 4
+  streams 2D LiDAR scans over gRPC to a GPU server for detection and tracking.
+  Average latency was <strong>47 ms at rest</strong> and <strong>53 ms in motion</strong>,
+  both within the 100 ms interval between scans.
+</IndexEntry>

@@ -22,7 +22,7 @@ function isActive(tab: TabItem): boolean {
 }
 ---
 
-<nav class="article-tabs" aria-label="Portfolio sections">
+<nav class="article-tabs" data-pagefind-ignore aria-label="Portfolio sections">
   <ul>
     {
       tabs.map((tab) => {
@@ -69,12 +69,8 @@ function isActive(tab: TabItem): boolean {
   }
 
   .article-tabs__link--active {
-    color: var(--color-text);
+    color: light-dark(#202122, #fff);
     font-weight: 600;
-    border-bottom-color: var(--color-text);
-  }
-
-  .article-tabs__link--active:visited {
-    color: var(--color-text);
+    border-bottom-color: currentColor;
   }
 </style>

@@ -1,0 +1,100 @@
+---
+interface Props {
+  id: string;
+  table: {
+    label: string;
+    caption: string;
+    groups: { label: string; span: number }[];
+    columns: string[];
+    textColumns: number;
+    rows: string[][];
+    gapAfter: number[];
+  };
+}
+const { table, id } = Astro.props;
+---
+<figure>
+  <figcaption id={id}>
+    {table.label && <span>{table.label}</span>}
+    {table.caption}
+  </figcaption>
+  <div tabindex="0" role="region" aria-labelledby={id}>
+    <table aria-labelledby={id}>
+      {table.groups.map(group => <colgroup span={group.span} />)}
+      <thead>
+        <tr>
+          {table.groups.map(group => (
+            <th colspan={group.span} scope="colgroup" class:list={{rule: group.label}}>{group.label}</th>
+          ))}
+        </tr>
+        <tr>
+          {table.columns.map((column, i) => (
+            <th scope="col" class:list={{text: i < table.textColumns}}>{column}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {table.rows.map((row, i) => (
+          <tr class:list={{gap: table.gapAfter.includes(i - 1)}}>
+            {row.map((cell, j) => <td class:list={{text: j < table.textColumns}}>{cell}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<style>
+  figure {
+    margin: var(--space-lg) 0 0;
+    font-family: "STIX Two Text", "Times New Roman", Times, serif;
+    color: black;
+  }
+  figcaption {
+    text-align: center;
+    margin-bottom: var(--space-sm);
+    font-variant: small-caps;
+    font-size: .95rem;
+    line-height: 1.4;
+  }
+  span {
+    display: block;
+    text-transform: uppercase;
+    font-variant: normal;
+    letter-spacing: .02em;
+    font-size: .9rem;
+    margin-bottom: .2em;
+  }
+  div { overflow-x: auto; }
+  table {
+    margin: 0 auto;
+    border-collapse: collapse;
+    border-block: 1.5px solid;
+    font-size: 1rem;
+    font-variant-numeric: lining-nums;
+    white-space: nowrap;
+  }
+  th, td {
+    padding: .05em .9em;
+    line-height: 1.3;
+    text-align: center;
+    font-weight: 400;
+  }
+  .text { text-align: left; }
+  thead tr:first-child th { padding-block: .45em .2em; }
+  thead tr:last-child th { padding-bottom: .35em; border-bottom: 1px solid; }
+  .rule { position: relative; }
+  .rule::after {
+    content: "";
+    position: absolute;
+    inset: auto .45em 0;
+    border-bottom: 1px solid;
+  }
+  tbody tr:first-child td { padding-top: .45em; }
+  tbody tr:last-child td { padding-bottom: .45em; }
+  .gap td { padding-top: .75em; }
+  @media (max-width: 640px) {
+    table { font-size: .85rem; }
+    th, td { padding-inline: .5em; }
+  }
+</style>

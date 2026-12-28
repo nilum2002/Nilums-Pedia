@@ -10,10 +10,10 @@ export interface GiscusConfig {
 }
 
 export const GISCUS_CONFIG: GiscusConfig = {
-  repo: 'https://github.com/nilum2002/Nilums-Pedia',
-  repoId: '',
+  repo: 'nilum2002/Nilums-Pedia',
+  repoId: 'R_kgDOT_88Og',
   category: 'General',
-  categoryId: '',
+  categoryId: 'DIC_kwDOT_88Os4DOilt',
 };
 
 export const isGiscusConfigured = Boolean(

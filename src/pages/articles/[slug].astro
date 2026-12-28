@@ -4,6 +4,7 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import References from '../../components/References.astro';
 import Comments from '../../components/Comments.astro';
+import MediumLink from '../../components/MediumLink.astro';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles', ({ data }) => !data.draft);
@@ -41,6 +42,11 @@ const toc = [
   ]}
   toc={toc}
 >
+  <div class="article-top-bar">
+    <a href="/articles/" class="back-link">← Back to Articles</a>
+    {article.data.mediumUrl && <MediumLink url={article.data.mediumUrl} />}
+  </div>
+
   <p class="article-meta">
     Last updated: <time datetime={article.data.updatedDate.toISOString()}>
       {article.data.updatedDate.toISOString().slice(0, 10)}
@@ -63,6 +69,19 @@ const toc = [
 </ArticleLayout>
 
 <style>
+  .article-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+
+  .article-top-bar :global(.back-link) {
+    margin-bottom: 0;
+  }
+
   .article-meta {
     font-size: 0.875rem;
     color: var(--color-text-secondary);

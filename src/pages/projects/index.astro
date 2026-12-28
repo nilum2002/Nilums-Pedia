@@ -1,10 +1,27 @@
 ---
 import { getCollection } from 'astro:content';
+import RepositoryLink from '../../components/RepositoryLink.astro';
+import IndexEntry from '../../components/IndexEntry.astro';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import { PROFILE } from '../../data/profile';
 
-const publishedProjects = await getCollection('projects', ({ data }) => !data.draft);
+// Rank ranges by their final month and keep undated projects last.
+const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+function projectMonth(dates = '') {
+  const match = dates.trim().match(/([a-z]+)\s+(\d{4})$/i);
+  if (!match) return 0;
+  const month = months.indexOf(match[1].slice(0, 3).toLowerCase());
+  return month < 0 ? 0 : Number(match[2]) * 12 + month;
+}
+
+const publishedProjects = (
+  await getCollection('projects', ({ data }) => !data.draft)
+).sort((a, b) =>
+  projectMonth(b.data.dates) - projectMonth(a.data.dates) ||
+  a.data.title.localeCompare(b.data.title)
+);
 
 const toc = [{ id: 'project-index', label: 'Project index' }];
 ---
@@ -19,17 +36,18 @@ const toc = [{ id: 'project-index', label: 'Project index' }];
 
   {
     publishedProjects.length > 0 ? (
-      <ul class="index-list">
-        {publishedProjects.map((project) => (
-          <li>
-            <a href={`/projects/${project.id}/`}>
-              <strong>{project.data.title}</strong>
-            </a>{' '}
-            <span class="index-list__meta">({project.data.status})</span>
-            <p class="index-list__summary">{project.data.summary}</p>
-          </li>
-        ))}
-      </ul>
+      publishedProjects.map(({ id, data }) => (
+        <IndexEntry
+          title={data.title}
+          href={`/projects/${id}/`}
+          metadata={[data.role, data.dates, data.status].filter(Boolean).join(' · ')}
+        >
+          {data.summary}
+          {data.repositoryUrl && (
+            <> · <RepositoryLink href={data.repositoryUrl} title={data.title} /></>
+          )}
+        </IndexEntry>
+      ))
     ) : (
       <div class="wiki-notice">
         <strong>No published project articles yet.</strong> Draft seeds exist in{' '}
@@ -39,25 +57,3 @@ const toc = [{ id: 'project-index', label: 'Project index' }];
     )
   }
 </ArticleLayout>
-
-<style>
-  .index-list {
-    list-style: none;
-    padding: 0;
-  }
-
-  .index-list li {
-    padding: var(--space-3) 0;
-    border-bottom: 1px solid var(--color-border-subtle);
-  }
-
-  .index-list__meta {
-    font-size: 0.875rem;
-    color: var(--color-text-secondary);
-    text-transform: capitalize;
-  }
-
-  .index-list__summary {
-    margin: var(--space-1) 0 0;
-  }
-</style>

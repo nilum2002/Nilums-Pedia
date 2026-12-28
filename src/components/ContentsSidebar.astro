@@ -36,7 +36,7 @@ const { items, variant = 'desktop' } = Astro.props;
 
 {
   items.length > 0 && variant === 'mobile' && (
-    <details class="toc-mobile">
+    <details class="toc-mobile" data-pagefind-ignore>
       <summary class="toc-mobile__summary">
         <span>Contents</span>
         <span class="toc-mobile__chevron" aria-hidden="true">▾</span>

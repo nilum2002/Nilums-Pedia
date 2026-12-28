@@ -15,7 +15,7 @@ export interface ProfileData {
   specialization: string;
   location: string;
   primaryInterest: string;
-  researchInterests: string[];
+  researchInterests: (string | string[])[];
   externalLinks: ExternalLink[];
 }
 
@@ -31,15 +31,9 @@ export const PROFILE: ProfileData = {
   location: 'Moratuwa, Sri Lanka',
   primaryInterest: 'Robotics research',
   researchInterests: [
-    'Social Navigation',
-    'Human Robot Interaction',
-    'Autonomus Mobile Robots',
-    'Robot perception', 
-    'Computer vision',
-    'Control systems',
-    'Embedded systems and IoT',
-    'Machine Learning',
-    'Reinforcement learning'
+    ['Mobile robotics', 'Social navigation', 'Human–robot interaction'],
+    ['Computer vision', 'Control systems', 'Embedded systems and IoT'],
+    ['Robot perception', 'Machine learning', 'Reinforcement learning'],
   ],
   // Populate verified URLs here when ready; null entries are omitted from public links.
   externalLinks: [
@@ -47,6 +41,6 @@ export const PROFILE: ProfileData = {
     { label: 'GitHub', url: 'https://github.com/nilum2002'},
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/nilum2002/'},
     { label: 'Google Scholar', url: null},
-    { label: 'ORCID', url: null},
+    { label: 'ORCID', url: 'https://orcid.org/0009-0004-2688-4403'},
   ],
 };

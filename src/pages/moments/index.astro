@@ -1,0 +1,148 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { PROFILE } from '../../data/profile';
+
+const publishedMoments = (
+  await getCollection('moments', ({ data }) => !data.draft)
+).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const toc = [{ id: 'moments-index', label: 'Moments' }];
+---
+
+<ArticleLayout
+  title="Moments"
+  description={`Photo moments and milestones for ${PROFILE.fullName}.`}
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Moments' }]}
+  toc={toc}
+>
+  <SectionHeading id="moments-index">Moments</SectionHeading>
+
+  {
+    publishedMoments.length > 0 ? (
+      <ul class="moments-grid">
+        {publishedMoments.map((moment) => (
+          <li class="moments-grid__item">
+            <a href={`/moments/${moment.id}/`} class="moment-card">
+              {moment.data.image && (
+                <img
+                  src={moment.data.image.src}
+                  alt={moment.data.image.alt}
+                  loading="lazy"
+                />
+              )}
+              <div class="moment-card__body">
+                <strong>{moment.data.title}</strong>
+                <span class="moment-card__meta">
+                  {[
+                      [moment.data.date, moment.data.endDate]
+                        .filter((date) => date !== undefined)
+                        .map((date) => date.toISOString().slice(0, 10))
+                        .join(' – '),
+                      moment.data.location,
+                    ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </span>
+                <p class="moment-card__summary">{moment.data.summary}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="wiki-notice">
+        <strong>No moments published yet.</strong> Create a Markdown file in{' '}
+        <code>src/content/moments/</code> with <code>draft: false</code> to publish
+        photos and descriptions here.
+      </div>
+    )
+  }
+</ArticleLayout>
+
+<style>
+  .moments-grid {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-4) 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--space-4);
+  }
+
+  .moments-grid__item {
+    margin: 0;
+  }
+
+  .moment-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--space-2);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .moment-card:visited {
+    color: var(--color-text);
+  }
+
+  .moment-card:hover {
+    border-color: var(--color-border);
+    text-decoration: none;
+  }
+
+  .moment-card:hover strong {
+    text-decoration: underline;
+  }
+
+  .moment-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--color-border-subtle);
+    background-color: var(--color-surface-alt);
+    margin-bottom: var(--space-2);
+  }
+
+  .moment-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: 0.875rem;
+  }
+
+  .moment-card__meta {
+    font-size: var(--text-caption);
+    color: var(--color-text-secondary);
+  }
+
+  .moment-card__summary {
+    margin: 0;
+    font-size: var(--text-caption);
+    color: var(--color-text-secondary);
+    line-height: 1.45;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .moment-card:hover {
+      border-color: var(--color-border);
+      box-shadow: 0 5px 14px rgb(0 0 0 / 14%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .moment-card {
+        transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+      }
+
+      .moment-card:hover {
+        transform: translateY(-3px);
+      }
+    }
+  }
+</style>

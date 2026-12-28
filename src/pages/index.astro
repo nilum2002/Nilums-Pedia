@@ -1,37 +1,18 @@
 ---
-import { getCollection } from 'astro:content';
+import { title as lidarTitle } from '../data/lidarResearch';
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import ProfileInfobox from '../components/ProfileInfobox.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import Citation from '../components/Citation.astro';
-import References, { type ReferenceEntry } from '../components/References.astro';
 import { PROFILE } from '../data/profile';
 
-const publishedProjects = await getCollection('projects', ({ data }) => !data.draft);
-const activeLinks = PROFILE.externalLinks.filter((link) => Boolean(link.url));
+const activeLinks = PROFILE.externalLinks.filter((link) => link.label !== 'Web' && Boolean(link.url));
 
 const toc = [
   { id: 'introduction', label: 'Introduction' },
-  { id: 'education', label: 'Education' },
+  { id: 'education', label: 'Education, Background & Working Experience' },
   { id: 'research-interests', label: 'Research interests' },
-  { id: 'selected-projects', label: 'Selected projects' },
-  { id: 'references', label: 'References' },
+  { id: 'research', label: 'Research' },
   { id: 'external-links', label: 'External links' },
-];
-
-const references: ReferenceEntry[] = [
-  {
-    id: 'ref-1',
-    title: 'Nilum Sachithya — Personal Website',
-    url: 'https://www.mudali.page/',
-    kind: 'other',
-  },
-  {
-    id: 'ref-2',
-    title: 'University of Moratuwa — Official Portal',
-    url: PROFILE.institutionUrl,
-    kind: 'other',
-  },
 ];
 
 const personJsonLd: Record<string, unknown> = {
@@ -43,7 +24,7 @@ const personJsonLd: Record<string, unknown> = {
     name: PROFILE.institution,
     url: PROFILE.institutionUrl,
   },
-  knowsAbout: PROFILE.researchInterests,
+  knowsAbout: PROFILE.researchInterests.flat(),
 };
 ---
 
@@ -61,63 +42,41 @@ const personJsonLd: Record<string, unknown> = {
   
   <SectionHeading id="introduction">Introduction</SectionHeading>
     <p>
-      <strong>{PROFILE.fullName}</strong>
-      <Citation index={1} refId="ref-1" /> is an undergraduate student in{' '}
+      <strong>{PROFILE.fullName}</strong> is an undergraduate student in{' '}
       {PROFILE.department} at the{' '}
       <a href={PROFILE.institutionUrl} rel="noopener noreferrer" target="_blank">
         {PROFILE.institution}
-      </a>
-      <Citation index={2} refId="ref-2" />, with an academic and technical interest in{' '}
+      </a>, with an academic and technical interest in{' '}
       {PROFILE.primaryInterest.toLowerCase()}.
     </p>
     <p>
-      This site is the structured Web documentation of my education journy. All are welcome here.
-      Meanwhile a personal research encyclopedia to  academic background, robotics and embedded systems projects, and my personal interests.
+      This site is the structured Web documentation of my education journey. All are welcome here.
+      Meanwhile This is a personal research encyclopedia to  academic background, robotics, embedded systems projects, and my personal interests.
     </p>
 
-  <SectionHeading id="education">Education</SectionHeading>
-  <p>
-    {PROFILE.fullName} is pursuing an undergraduate degree in{' '}
-    <strong>{PROFILE.department}</strong> specialize in {PROFILE.specialization}  at the{' '}
-    <strong>{PROFILE.institution}</strong>. Further details on coursework and academic
-    milestones are maintained on the <a href="/education/">Education</a> page.
-  </p>
+  <SectionHeading id="education">Education, Background &amp; Working Experience</SectionHeading>
+  <ul class="experience">
+    <li>
+      <strong>Undergraduate · <a href="/education/">{PROFILE.institution}</a></strong><br />
+      <span><time datetime="2023">2023</time> – Present</span><br />
+      Studying Computer Science and Engineering, specialising in Integrated Computer Engineering.
+    </li>
+    <li>
+      <strong>AI and Software Engineer Intern · <a href="https://www.thermotune.com/" target="_blank" rel="noopener noreferrer">Thermotune</a></strong><br />
+      <span><time datetime="2026-11">November 2026</time> – Present</span><br />
+      Working on AI and software engineering in Thermotune’s Research and Development team.
+    </li>
+  </ul>
 
   <SectionHeading id="research-interests">Research interests</SectionHeading>
-  <p>
-    Current areas of academic interest (distinct from completed research publications)
-    include:
-  </p>
   <ul>
-    {PROFILE.researchInterests.map((interest) => <li>{interest}</li>)}
+    {PROFILE.researchInterests.map((interest) => (
+      <li>{Array.isArray(interest) ? interest.join(' · ') : interest}</li>
+    ))}
   </ul>
-  <p>
-    See <a href="/research/">Research</a> for an overview of active study areas and{' '}
-    <a href="/articles/">Articles</a> for technical notes.
-  </p>
 
-  <SectionHeading id="selected-projects">Selected projects</SectionHeading>
-  {
-    publishedProjects.length > 0 ? (
-      <ul>
-        {publishedProjects.map((project) => (
-          <li>
-            <a href={`/projects/${project.id}/`}>{project.data.title}</a> —{' '}
-            {project.data.summary}
-          </li>
-        ))}
-      </ul>
-    ) : (
-      <div class="wiki-notice">
-        <strong>Projects pending verification:</strong> Project articles are currently
-        maintained as drafts until hardware details, contributions, and repository links
-        are confirmed. Browse the <a href="/projects/">Projects index</a> for status.
-      </div>
-    )
-  }
-
-  <SectionHeading id="references">References</SectionHeading>
-  <References items={references} />
+  <SectionHeading id="research">Research</SectionHeading>
+  <p><a href="/research/r-02/" target="_blank" rel="noopener">{lidarTitle}</a></p>
 
   <SectionHeading id="external-links">External links</SectionHeading>
   {
@@ -139,3 +98,10 @@ const personJsonLd: Record<string, unknown> = {
     )
   }
 </ArticleLayout>
+
+<style>
+  .experience span {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+import GitHubIcon from './GitHubIcon.astro';
+
+interface Props {
+  href: string;
+  title: string;
+}
+
+const { href, title } = Astro.props;
+const isGitHub = new URL(href).hostname === 'github.com';
+const label = isGitHub ? 'GitHub' : 'Repository';
+---
+
+<a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} for ${title}`}>
+  {isGitHub && <GitHubIcon />}
+  {label}
+</a>
+
+<style>
+  a {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    gap: 0.35em;
+    font-weight: 600;
+  }
+
+  a :global(svg) {
+    width: 1.1em;
+    height: 1.1em;
+  }
+</style>

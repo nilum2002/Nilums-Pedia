@@ -15,9 +15,9 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
-    status: z.enum(['planned', 'in-progress', 'completed', 'archived']),
+    status: z.enum(['planned', 'in-progress', 'completed', 'archived']).nullish(),
     dates: z.string().optional(),
-    role: z.string(),
+    role: z.string().optional(),
     contributions: z.array(z.string()).default([]),
     technologies: z.array(z.string()).default([]),
     repositoryUrl: z.url().optional(),
@@ -42,6 +42,7 @@ const articles = defineCollection({
     summary: z.string(),
     tags: z.array(z.string()).default([]),
     updatedDate: z.coerce.date(),
+    mediumUrl: z.url().optional(),
     references: z.array(referenceSchema).default([]),
     draft: z.boolean().default(true),
   }),
@@ -60,4 +61,31 @@ const publications = defineCollection({
   }),
 });
 
-export const collections = { projects, articles, publications };
+const moments = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/moments' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    date: z.coerce.date(),
+    endDate: z.coerce.date().optional(),
+    location: z.string().optional(),
+    image: z
+      .object({
+        src: z.string(),
+        alt: z.string(),
+      })
+      .optional(),
+    gallery: z
+      .array(
+        z.object({
+          src: z.string(),
+          alt: z.string(),
+          caption: z.string().optional(),
+        })
+      )
+      .default([]),
+    draft: z.boolean().default(true),
+  }),
+});
+
+export const collections = { projects, articles, publications, moments };

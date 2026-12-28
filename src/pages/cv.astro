@@ -32,7 +32,9 @@ const toc = [
 
   <SectionHeading id="research-interests">Research interests</SectionHeading>
   <ul>
-    {PROFILE.researchInterests.map((interest) => <li>{interest}</li>)}
+    {PROFILE.researchInterests.map((interest) => (
+      <li>{Array.isArray(interest) ? interest.join(' · ') : interest}</li>
+    ))}
   </ul>
 
   <SectionHeading id="document">Curriculum Vitae</SectionHeading>

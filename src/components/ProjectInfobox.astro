@@ -1,8 +1,10 @@
 ---
+import RepositoryLink from './RepositoryLink.astro';
+
 interface Props {
   title: string;
-  status: string;
-  role: string;
+  status?: string | null;
+  role?: string;
   dates?: string;
   technologies?: string[];
   repositoryUrl?: string;
@@ -39,14 +41,20 @@ const {
   }
 
   <dl class="infobox__rows">
-    <div class="infobox__row">
-      <dt>Status</dt>
-      <dd class="infobox__status">{status}</dd>
-    </div>
-    <div class="infobox__row">
-      <dt>Role</dt>
-      <dd>{role}</dd>
-    </div>
+    {
+      status && (
+        <div class="infobox__row">
+          <dt>Status</dt>
+          <dd class="infobox__status">{status}</dd>
+        </div>
+      )
+    }
+    {role && (
+      <div class="infobox__row">
+        <dt>Role</dt>
+        <dd>{role}</dd>
+      </div>
+    )}
     {
       dates && (
         <div class="infobox__row">
@@ -68,11 +76,7 @@ const {
         <div class="infobox__row">
           <dt>Links</dt>
           <dd>
-            {repositoryUrl && (
-              <a href={repositoryUrl} rel="noopener noreferrer" target="_blank">
-                Repository
-              </a>
-            )}
+            {repositoryUrl && <RepositoryLink href={repositoryUrl} title={title} />}
             {repositoryUrl && demoUrl && ' · '}
             {demoUrl && (
               <a href={demoUrl} rel="noopener noreferrer" target="_blank">

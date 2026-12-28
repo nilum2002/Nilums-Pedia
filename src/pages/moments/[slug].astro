@@ -1,0 +1,235 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import Figure from '../../components/Figure.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import Comments from '../../components/Comments.astro';
+
+export async function getStaticPaths() {
+  const moments = await getCollection('moments', ({ data }) => !data.draft);
+  return moments.map((moment) => ({
+    params: { slug: moment.id },
+    props: { moment },
+  }));
+}
+
+const { moment } = Astro.props;
+const { Content, headings } = await render(moment);
+
+const hasGallery = moment.data.gallery.length > 0;
+
+const toc = [
+  ...headings
+    .filter((h) => h.depth === 2 || h.depth === 3)
+    .map((h) => ({
+      id: h.slug,
+      label: h.text,
+      level: (h.depth === 3 ? 3 : 2) as 2 | 3,
+    })),
+  ...(hasGallery ? [{ id: 'gallery', label: 'Gallery', level: 2 as const }] : []),
+  { id: 'comments', label: 'Comments', level: 2 as const },
+];
+---
+
+<ArticleLayout
+  title={moment.data.title}
+  description={moment.data.summary}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Moments', href: '/moments/' },
+    { label: moment.data.title },
+  ]}
+  toc={toc}
+  showTabs={false}
+>
+  <a href="/moments/" class="back-link">← Back to Moments</a>
+
+  <p class="moment-meta">
+    <time datetime={moment.data.date.toISOString()}>
+      {moment.data.date.toISOString().slice(0, 10)}
+    </time>
+    {moment.data.endDate && (
+      <> – <time datetime={moment.data.endDate.toISOString()}>{moment.data.endDate.toISOString().slice(0, 10)}</time></>
+    )}
+    {moment.data.location && ` · ${moment.data.location}`}
+  </p>
+
+  {
+    moment.data.image && !hasGallery && (
+      <Figure
+        src={moment.data.image.src}
+        alt={moment.data.image.alt}
+        caption={moment.data.summary}
+      />
+    )
+  }
+
+  <Content />
+
+  {
+    hasGallery && (
+      <>
+        <SectionHeading id="gallery">Gallery</SectionHeading>
+        <ul class="moment-gallery">
+          {moment.data.gallery.map((photo) => (
+            <li>
+              <figure class="moment-gallery__figure">
+                <img src={photo.src} alt={photo.alt} loading="lazy" />
+                {photo.caption && <figcaption>{photo.caption}</figcaption>}
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  <dialog id="moment-viewer" aria-label="Photo viewer">
+    <img alt="" />
+    <form method="dialog">
+      <button type="submit" aria-label="Close photo" autofocus>×</button>
+    </form>
+  </dialog>
+
+  <Comments />
+</ArticleLayout>
+
+<style>
+  .moment-meta {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-4);
+  }
+
+  .moment-gallery {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-4) 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--space-4);
+  }
+
+  .moment-gallery__figure {
+    margin: 0;
+    padding: var(--space-2);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-sm);
+    height: 100%;
+  }
+
+  .moment-gallery__figure img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin: 0;
+    border: 1px solid var(--color-border-subtle);
+    background-color: var(--color-surface-alt);
+  }
+
+  .moment-gallery__figure figcaption {
+    margin-top: var(--space-2);
+    font-size: var(--text-caption);
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .moment-gallery__figure:hover {
+      border-color: var(--color-border);
+      box-shadow: 0 5px 14px rgb(0 0 0 / 14%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .moment-gallery__figure {
+        transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+      }
+
+      .moment-gallery__figure:hover {
+        transform: translateY(-3px);
+      }
+    }
+  }
+</style>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('#moment-viewer');
+  const original = viewer?.querySelector('img');
+  if (viewer && original) {
+    const photos = document.querySelectorAll<HTMLImageElement>(
+      '.article-prose .article-figure img, .moment-gallery img, .article-prose p > img'
+    );
+    for (const photo of photos) {
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'moment-zoom';
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-label', photo.alt ? 'Enlarge photo — ' + photo.alt : 'Enlarge photo');
+      photo.replaceWith(trigger);
+      trigger.append(photo);
+      trigger.addEventListener('click', () => {
+        original.src = photo.src;
+        original.alt = photo.alt;
+        viewer.showModal();
+      });
+    }
+    viewer.addEventListener('click', (event) => {
+      if (event.target === viewer) viewer.close();
+    });
+    viewer.addEventListener('close', () => original.removeAttribute('src'));
+  }
+</script>
+
+<style>
+  :global(.moment-zoom) {
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  :global(html:has(#moment-viewer[open])) {
+    overflow: hidden;
+  }
+
+  #moment-viewer {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: min(88vw, 900px);
+    max-height: 72dvh;
+  }
+
+  #moment-viewer::backdrop {
+    background: rgb(0 0 0 / 85%);
+  }
+
+  #moment-viewer img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(88vw, 900px);
+    max-height: 72dvh;
+    margin: 0;
+    object-fit: contain;
+  }
+
+  #moment-viewer button {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid white;
+    color: white;
+    background: #141414;
+    font: 30px/1 sans-serif;
+    cursor: pointer;
+  }
+</style>

@@ -72,6 +72,11 @@ const activeLinks = PROFILE.externalLinks.filter((link) => Boolean(link.url));
       </dd>
     </div>
   </dl>
+
+  <figure class="infobox__quote">
+    <blockquote>“If the path to what you want seems too easy, then you're on the wrong path.”</blockquote>
+    <figcaption>— Monkey D. Luffy</figcaption>
+  </figure>
 </aside>
 
 <style>
@@ -146,6 +151,24 @@ const activeLinks = PROFILE.externalLinks.filter((link) => Boolean(link.url));
   }
 
   .infobox__muted {
+    color: var(--color-text-secondary);
+  }
+
+  .infobox__quote {
+    margin: var(--space-2) 0 0;
+    padding: var(--space-3) var(--space-2) var(--space-1);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .infobox__quote blockquote {
+    margin: 0;
+    font: italic 1rem/1.5 var(--font-serif);
+    text-wrap: pretty;
+  }
+
+  .infobox__quote figcaption {
+    margin-top: var(--space-2);
+    text-align: right;
     color: var(--color-text-secondary);
   }
 

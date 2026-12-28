@@ -4,7 +4,9 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import { PROFILE } from '../../data/profile';
 
-const publishedArticles = await getCollection('articles', ({ data }) => !data.draft);
+const publishedArticles = (
+  await getCollection('articles', ({ data }) => !data.draft)
+).sort((a, b) => b.data.updatedDate.getTime() - a.data.updatedDate.getTime());
 
 const toc = [{ id: 'articles-index', label: 'Articles' }];
 ---

@@ -1,0 +1,50 @@
+[
+  {
+    "label": "",
+    "caption": "Tracking accuracy (MOTA) and precision (MOTP) for each sequence and tracker.",
+    "textColumns": 2,
+    "groups": [{"span": 2, "label": ""}, {"label": "MOTA", "span": 2}, {"label": "MOTP [m]", "span": 2}],
+    "columns": ["Sequence", "Tracker", "0.3", "0.5", "0.3", "0.5"],
+    "gapAfter": [1, 3],
+    "rows": [
+      ["FROG test", "KF", "0.402", "0.417", "0.067", "0.072"],
+      ["", "Norfair", "0.404", "0.414", "0.034", "0.037"],
+      ["Ours, static", "KF", "0.461", "0.485", "0.066", "0.072"],
+      ["", "Norfair", "0.491", "0.518", "0.065", "0.072"],
+      ["Ours, moving", "KF", "0.323", "0.361", "0.098", "0.108"],
+      ["", "Norfair", "0.324", "0.365", "0.088", "0.100"]
+    ]
+  },
+  {
+    "label": "Table III",
+    "caption": "End-to-end and tracking latency in ms (mean ± standard deviation) for each transport, motion state, and execution strategy.",
+    "textColumns": 2,
+    "groups": [{"span": 2, "label": ""}, {"label": "End-to-end latency (ms)", "span": 2}, {"label": "Tracking latency (ms)", "span": 2}],
+    "columns": ["Transport", "Execution", "static", "moving", "static", "moving"],
+    "gapAfter": [],
+    "rows": [
+      ["gRPC", "SEQ", "51.0 ± 17.7", "48.1 ± 24.8", "48.9 ± 17.7", "45.9 ± 24.9"],
+      ["gRPC", "PIPE", "47.2 ± 19.0", "53.2 ± 21.1", "46.0 ± 19.0", "51.3 ± 21.1"],
+      ["UDP", "SEQ", "80.7 ± 199.5", "89.6 ± 223.9", "73.4 ± 187.9", "84.3 ± 218.7"],
+      ["UDP", "PIPE", "83.7 ± 224.0", "166.5 ± 325.5", "78.7 ± 216.1", "148.2 ± 300.9"],
+      ["DDS", "SEQ", "151.8 ± 322.4", "166.6 ± 305.6", "144.3 ± 313.2", "158.6 ± 300.9"],
+      ["DDS", "PIPE", "138.5 ± 319.5", "161.4 ± 297.0", "131.9 ± 313.8", "154.2 ± 294.7"]
+    ]
+  },
+  {
+    "label": "Table IV",
+    "caption": "p95 end-to-end and tracking latency in ms for each transport, motion state, and execution strategy.",
+    "textColumns": 2,
+    "groups": [{"span": 2, "label": ""}, {"label": "End-to-end p95 (ms)", "span": 2}, {"label": "Tracking p95 (ms)", "span": 2}],
+    "columns": ["Transport", "Execution", "static", "moving", "static", "moving"],
+    "gapAfter": [],
+    "rows": [
+      ["gRPC", "SEQ", "49.66", "49.70", "47.36", "48.37"],
+      ["gRPC", "PIPE", "45.44", "51.77", "44.14", "49.69"],
+      ["UDP", "SEQ", "375.25", "360.70", "325.94", "314.21"],
+      ["UDP", "PIPE", "233.01", "1056.23", "223.91", "1032.66"],
+      ["WiFi", "SEQ", "1092.90", "999.78", "1065.27", "991.55"],
+      ["WiFi", "PIPE", "1074.49", "972.43", "1066.21", "962.33"]
+    ]
+  }
+]

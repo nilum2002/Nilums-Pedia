@@ -11,6 +11,7 @@ interface Props {
   toc?: TocItem[];
   jsonLd?: Record<string, unknown>;
   pagefindIgnore?: boolean;
+  showTabs?: boolean;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   toc = [],
   jsonLd,
   pagefindIgnore = false,
+  showTabs = true,
 } = Astro.props;
 ---
 
@@ -34,7 +36,7 @@ const {
     >
       <Breadcrumbs items={breadcrumbs} />
       <h1 class="article-title">{title}</h1>
-      <ArticleTabs />
+      {showTabs && <ArticleTabs />}
 
       <div class="article-body">
         <slot name="infobox" />
